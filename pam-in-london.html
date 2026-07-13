@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pam in London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #10132a;
+      --navy-deep: #0a0c1c;
+      --red: #d6283a;
+      --cream: #f4eee0;
+      --gold: #c9a227;
+      --green: #00693e;
+      --muted: #8b8fae;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: var(--navy-deep);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background:
+        radial-gradient(ellipse 900px 500px at 50% -10%, rgba(214, 40, 58, 0.18), transparent 60%),
+        radial-gradient(ellipse 700px 400px at 90% 110%, rgba(0, 105, 62, 0.15), transparent 60%),
+        var(--navy-deep);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    /* Tube line rail across the top */
+    .rail {
+      position: relative;
+      height: 6px;
+      background: var(--muted);
+      opacity: 0.35;
+      border-radius: 3px;
+      margin-bottom: 46px;
+    }
+
+    .rail::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: var(--progress, 0%);
+      background: var(--red);
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+
+    .rail .station {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      background: var(--navy-deep);
+      border: 3px solid var(--muted);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.6;
+    }
+
+    .rail .station.now {
+      border-color: var(--red);
+      background: var(--red);
+      opacity: 1;
+      box-shadow: 0 0 0 5px rgba(214, 40, 58, 0.2);
+    }
+
+    .rail .station.end {
+      border-color: var(--gold);
+      background: var(--gold);
+      opacity: 1;
+    }
+
+    .eyebrow {
+      font-family: 'Inter';
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      font-size: clamp(38px, 9vw, 64px);
+      letter-spacing: 2px;
+      line-height: 1;
+      color: var(--cream);
+    }
+
+    h1 span {
+      color: var(--red);
+    }
+
+    .subline {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 14px;
+      margin-bottom: 44px;
+    }
+
+    /* Roundel */
+    .roundel-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 46px;
+    }
+
+    .roundel {
+      position: relative;
+      width: min(300px, 70vw);
+      height: min(300px, 70vw);
+      border-radius: 50%;
+      border: 14px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 30%, rgba(214, 40, 58, 0.08), transparent 70%);
+    }
+
+    .roundel::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 220%;
+      height: 66px;
+      background: var(--navy);
+      border-top: 3px solid var(--cream);
+      border-bottom: 3px solid var(--cream);
+      transform: translate(-50%, -50%);
+    }
+
+    .roundel-days {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .roundel-days .num {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(48px, 12vw, 72px);
+      line-height: 1;
+      color: var(--cream);
+      letter-spacing: 1px;
+    }
+
+    .roundel-days .lbl {
+      font-family: 'Inter';
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 420px;
+      margin: 0 auto 46px;
+    }
+
+    .split .box {
+      background: rgba(244, 238, 224, 0.04);
+      border: 1px solid rgba(244, 238, 224, 0.12);
+      border-radius: 6px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .split .box .n {
+      font-family: 'Oswald';
+      font-weight: 600;
+      font-size: 26px;
+      color: var(--cream);
+    }
+
+    .split .box .l {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .destination {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .destination .board {
+      display: inline-block;
+      font-family: 'Oswald';
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      border: 1px solid rgba(0, 105, 62, 0.5);
+      background: rgba(0, 105, 62, 0.08);
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+
+    .cta-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .cta {
+      font-family: 'Inter';
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: var(--navy-deep);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cta:hover {
+      background: #ddb845;
+      transform: translateY(-2px);
+    }
+
+    .cta:focus-visible {
+      outline: 3px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rail::before {
+        transition: none;
+      }
+
+      .cta {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <div class="eyebrow">Contagem regressiva</div>
+    <h1>Pam <span>in</span> London</h1>
+    <div class="subline">Hoje é <span id="today"></span> — próxima parada: <strong>23 de julho</strong></div>
+
+    <div class="rail">
+      <div class="station now" style="left:0%"></div>
+      <div class="station end" style="left:100%"></div>
+    </div>
+
+    <div class="roundel-wrap">
+      <div class="roundel">
+        <div class="roundel-days">
+          <div class="num" id="daysNum">--</div>
+          <div class="lbl" style='margin-top:15px ;'>dias restantes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="box">
+        <div class="n" id="hoursNum">00</div>
+        <div class="l">Horas</div>
+      </div>
+      <div class="box">
+        <div class="n" id="minsNum">00</div>
+        <div class="l">Minutos</div>
+      </div>
+      <div class="box">
+        <div class="n" id="secsNum">00</div>
+        <div class="l">Segundos</div>
+      </div>
+    </div>
+
+    <div class="destination">
+      <div class="board">Destino &nbsp;·&nbsp; London &nbsp;·&nbsp; 23/07</div>
+    </div>
+
+    <div class="cta-wrap">
+
+    </div>
+
+    <footer>By Tatielirb</footer>
+  </div>
+
+  <script>
+    document.getElementById('today').textContent = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
+
+    const target = new Date('2026-07-23T00:00:00')
+    const start = new Date('2026-07-13T00:00:00')
+    const totalSpan = target - start
+
+    function update() {
+      const now = new Date()
+      const diff = target - now
+
+      const rail = document.querySelector('.rail')
+      let progress = ((now - start) / totalSpan) * 100
+      progress = Math.max(0, Math.min(100, progress))
+      rail.style.setProperty('--progress', progress + '%')
+
+      if (diff <= 0) {
+        document.getElementById('daysNum').textContent = '0'
+        document.getElementById('hoursNum').textContent = '00'
+        document.getElementById('minsNum').textContent = '00'
+        document.getElementById('secsNum').textContent = '00'
+        document.querySelector('.roundel-days .lbl').textContent = 'chegou o dia!'
+        return
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24))
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24)
+      const mins = Math.floor((diff / (1000 * 60)) % 60)
+      const secs = Math.floor((diff / 1000) % 60)
+
+      document.getElementById('daysNum').textContent = days
+      document.getElementById('hoursNum').textContent = String(hours).padStart(2, '0')
+      document.getElementById('minsNum').textContent = String(mins).padStart(2, '0')
+      document.getElementById('secsNum').textContent = String(secs).padStart(2, '0')
+    }
+
+    update()
+    setInterval(update, 1000);
+  </script>
+
+</body>
+
+</html>
