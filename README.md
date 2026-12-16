@@ -1,64 +1,49 @@
 # Portfólio Tatieli Ramos Bento
 
-## Requirement
+Site em português, inglês e espanhol, com tema claro e escuro: https://www.tatielirb.com.br
 
-- [Node.js](https://nodejs.org/)
-- [NPM](https://www.npmjs.com/)
+## Tecnologias
 
-## Technologies
+- [Next.js](https://nextjs.org/) com páginas estáticas, [React](https://react.dev/) e [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/), componentes no padrão [shadcn/ui](https://ui.shadcn.com/) sobre [Radix](https://www.radix-ui.com/)
+- [next-intl](https://next-intl.dev/) (idiomas) e [next-themes](https://github.com/pacocoursey/next-themes) (temas)
+- [Lucide](https://lucide.dev/) (ícones)
+- [Vitest](https://vitest.dev/) e [Testing Library](https://testing-library.com/)
+- Deploy na [Vercel](https://vercel.com/)
 
-As tecnologias utilizadas neste projeto foram:
+## Como rodar
 
-- [Node.js](https://nodejs.org/)
-- [React](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwindui](https://tailwindcss.com/)
-- [Heroicons](https://heroicons.com/outline)
-- [Jest](https://jestjs.io/)
-- [Testing Library](https://testing-library.com/)
-- [Axios](https://axios-http.com/ptbr/docs/intro)
+Precisa de Node.js 20.9 ou superior.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
 
-## Available Scripts
+| Comando | O que faz |
+|---|---|
+| `npm run build` | gera a versão de produção |
+| `npm run start` | serve a versão gerada |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | checagem de tipos |
+| `npm test` | testes uma vez |
+| `npm run test:watch` | testes em modo contínuo |
 
-In the project directory, you can run:
+## Estrutura
 
-`npm start`
+```
+messages/            textos em pt, en e es
+public/projects/     imagens dos projetos
+src/app/             rotas, metadados, imagem de compartilhamento e sitemap
+src/components/ui/   componentes base do design system
+src/components/      cabeçalho, rodapé e seções
+src/content/         projetos, skills, serviços e links
+src/i18n/            configuração dos idiomas
+src/test/            testes
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Como editar o conteúdo
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-`npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-`npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-`npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Textos:** edite os três arquivos em `messages/`. Os testes falham se faltar uma chave em algum idioma.
+- **Novo projeto:** coloque a imagem em `public/projects/`, adicione o item em `src/content/projects.ts` e o subtítulo, com o mesmo `id`, em `projects.items` nos três idiomas. Atualize o total de projetos nos testes.
+- **Cores e fontes:** os tokens dos dois temas ficam em `src/app/globals.css`.

@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "title": "Tatieli Ramos — Full Stack Developer",
+    "description": "Portfolio of Tatieli Ramos, Full Stack developer."
+  },
+  "common": {
+    "language": "Language",
+    "toggleTheme": "Switch between dark and light mode",
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "header": {
+    "skip": "Skip to content",
+    "home": "Tatieli Ramos, home page",
+    "logo": "Logo: rubber duck with code",
+    "navLabel": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "projects": "Projects",
+    "skills": "Skills",
+    "services": "Services",
+    "contact": "Contact",
+    "about": "About"
+  },
+  "hero": {
+    "eyebrow": "// hi, I am Tatieli Ramos",
+    "title": "<blue>Full Stack</blue> Developer with a <purple>UX</purple> mindset.",
+    "text": "For over 10 years I've been building accessible, scalable web interfaces. Now I'm bringing that experience to the back end too, as a Full Stack developer.",
+    "viewProjects": "View projects",
+    "talk": "Let's talk",
+    "codeLabel": "Code snippet describing Tatieli as a full stack developer",
+    "duckComment": "// with my duck"
+  },
+  "projects": {
+    "eyebrow": "// 02 projects",
+    "title": "Projects developed for companies",
+    "imageAlt": "Screenshot of the {name} project",
+    "counter": "Showing {shown} of {total} projects",
+    "loadMore": "Load more projects",
+    "allShown": "All projects are on screen.",
+    "items": {
+      "portfolio-2026": "New portfolio",
+      "csp-omie": "Internal System",
+      "ds-omie": "Internal System",
+      "crm-omie": "Internal System",
+      "sharelink": "Web site",
+      "tatielirb": "Portfolio",
+      "atlas-warren": "Internal System",
+      "warren": "Site Warren",
+      "warren-login": "Client Platform Warren",
+      "seguindo-em-frente-petrobras": "Moving Forward 2017",
+      "now-w3haus": "Website of the Course",
+      "samsung-nextinnovation": "Next Innovation",
+      "tintas-renner": "Site Decor",
+      "samsung-galaxy-a": "Galaxy A 2017",
+      "cartoriodeprotestors": "Site 2017",
+      "senar": "Expointer 2016",
+      "hackathon-petrobras": "Hackathon Petrobras 1° Ed",
+      "tintas-renner-majestic": "Site Majestic",
+      "anittaagenda": "Temporary Schedule",
+      "musekeria": "Site 2016",
+      "favorita-planejado-2015": "Site 2015",
+      "inovacao-2015-fiergs": "2º Innovation Forum",
+      "tecnopuc-10anos": "Digital Decade Book",
+      "colcci-inverno2015": "Winter Collection 2015",
+      "forum-web-site": "Winter Collection 2015",
+      "colcci-spfw-2015": "SPFW Coverage of Colcci",
+      "elevato": "Montelupo",
+      "power-skinnyjeans-edition": "Site Power Skinny Jeans",
+      "ariaht": "Site 2015",
+      "danielcassin-natalmaisbonito2015": "Most Beautiful Christmas 2015",
+      "dellanno-best-2015": "Campaign 2015",
+      "mudamundo": "Site 2015",
+      "pequenosvalentes-hmd": "HMD Project",
+      "dona-walk-run-paquetaesportes-2014": "Paqueta Esportes 2014",
+      "walkrun-paquetaesportes-2014": "Paqueta Esportes 2014",
+      "querovergol-paquetaesporte": "Paquetá Sports campaign World Cup 2014",
+      "natalfavorita": "Christmas Campaign",
+      "sommer-sabrinasato": "2015 Collection Campaign",
+      "new-moveis-sorte": "Sorte sua",
+      "tartoni": "Promotional Website 2015",
+      "garmin-paquetaesportes": "Site 2014",
+      "sommer2015": "Summer 2016 Campaign",
+      "minha-favorita": "Decor website",
+      "educarintercampios": "School Website",
+      "glaucciodutra": "Portfolio"
+    }
+  },
+  "skills": {
+    "eyebrow": "// 03 skills",
+    "title": "Stack and skills",
+    "groups": {
+      "hard": "Hard skills",
+      "soft": "Soft skills",
+      "differentials": "Differentials",
+      "languages": "Languages"
+    },
+    "soft": {
+      "leadership": "Leadership",
+      "communication": "Communication",
+      "problemSolving": "Problem Solving",
+      "criticalThinking": "Critical Thinking",
+      "ownership": "Ownership",
+      "collaboration": "Collaboration",
+      "mentoring": "Mentoring",
+      "adaptability": "Adaptability",
+      "continuousLearning": "Continuous Learning",
+      "strategicThinking": "Strategic Thinking",
+      "productMindset": "Product Mindset"
+    },
+    "differentials": {
+      "frontendArchitecture": "Frontend Architecture",
+      "designSystems": "Design Systems",
+      "componentLibraries": "Component Libraries",
+      "accessibilityWcag": "Accessibility (WCAG)",
+      "performanceOptimization": "Performance Optimization",
+      "codeReview": "Code Review",
+      "technicalLeadership": "Technical Leadership",
+      "agileMethodologies": "Agile Methodologies",
+      "cleanCode": "Clean Code",
+      "developerExperience": "Developer Experience",
+      "monorepo": "Monorepo",
+      "seo": "SEO"
+    },
+    "languages": {
+      "portuguese": "Portuguese - Native",
+      "english": "English - Professional Working Proficiency",
+      "spanish": "Spanish - Beginner"
+    }
+  },
+  "services": {
+    "eyebrow": "// 04 services",
+    "title": "What I do",
+    "items": {
+      "frontendDevelopment": {
+        "title": "Frontend Development",
+        "description": "Development of scalable web applications using Vue.js, React, TypeScript and modern Front-end architecture."
+      },
+      "frontendArchitecture": {
+        "title": "Frontend Architecture",
+        "description": "Project organization, scalable architecture, monorepos, reusable components and engineering best practices."
+      },
+      "designSystems": {
+        "title": "Design Systems",
+        "description": "Creation and evolution of Design Systems, reusable component libraries, Storybook documentation and design tokens."
+      },
+      "technicalConsulting": {
+        "title": "Technical Consulting",
+        "description": "Code review, architecture review, performance analysis and technical guidance for development teams."
+      },
+      "uxProduct": {
+        "title": "UX & Product",
+        "description": "Wireframes, usability improvements, user flow analysis and rapid prototyping for digital products."
+      },
+      "accessibility": {
+        "title": "Accessibility",
+        "description": "Accessibility audits, WCAG compliance, inclusive interfaces and accessibility implementation."
+      },
+      "performanceOptimization": {
+        "title": "Performance Optimization",
+        "description": "Application optimization, Core Web Vitals improvements, lazy loading, rendering optimization and bundle reduction."
+      },
+      "codeRescue": {
+        "title": "Code Rescue",
+        "description": "Refactoring legacy applications, bug fixing, modernization and migration to modern Front-end technologies."
+      },
+      "responsiveInterfaces": {
+        "title": "Responsive Interfaces",
+        "description": "Responsive interfaces optimized for desktop, tablet and mobile with focus on usability and performance."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "// 05 contact",
+    "title": "Got a project in mind?",
+    "text": "Tell me your idea and let's get the code (and the duck) working."
+  },
+  "footer": {
+    "text": "© {year} Tatieli Ramos · Built with Next.js"
+  },
+  "about": {
+    "eyebrow": "// 01 about",
+    "title": "About me",
+    "intro": "I've been a front-end developer for over 10 years and, for the past 8 months, I've also been working on the back end, moving into Full Stack. On the front end I work with React, Next.js, Vue.js and TypeScript. On the back end, with Python and REST APIs.",
+    "background": "I have a degree in Internet Systems from Alcides Maya Institute of Technology and a specialization in User Experience from UniRitter. My background includes HTML, CSS, responsive design, accessibility and UX driven development, to deliver clean, efficient and seamless interfaces, from simple journeys to complex flows.",
+    "values": "I'm a strong believer in continuous learning, I thrive in collaborative environments and enjoy solving problems that make a real impact.",
+    "frontYears": "10+ years",
+    "frontLabel": "Front end",
+    "backMonths": "8 months",
+    "backLabel": "Back end"
+  }
+}
