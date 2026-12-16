@@ -1,7 +1,6 @@
 import type messages from '@messages/pt.json'
 
 export type Project = {
-  /** Também é a chave do subtítulo em messages/*.json. */
   id: keyof typeof messages.projects.items
   title: string
   company: string

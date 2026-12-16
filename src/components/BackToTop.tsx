@@ -19,7 +19,6 @@ export function BackToTop() {
     () => false,
   )
 
-  // `invisible` também tira o link da ordem do teclado enquanto está escondido.
   return (
     <a
       href="#top"

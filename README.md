@@ -1,49 +1,57 @@
-# Portfólio Tatieli Ramos Bento
+<p align="center">
+  <img src="public/duck.svg" alt="Rubber duck with a code symbol" width="128">
+</p>
 
-Site em português, inglês e espanhol, com tema claro e escuro: https://www.tatielirb.com.br
+# Tatieli Ramos Bento's Portfolio
 
-## Tecnologias
+Portfolio of a Full Stack developer with over ten years in front-end. It brings together my background, 45 projects you can filter by technology, skills (including AI-assisted development) and services.
 
-- [Next.js](https://nextjs.org/) com páginas estáticas, [React](https://react.dev/) e [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/), componentes no padrão [shadcn/ui](https://ui.shadcn.com/) sobre [Radix](https://www.radix-ui.com/)
-- [next-intl](https://next-intl.dev/) (idiomas) e [next-themes](https://github.com/pacocoursey/next-themes) (temas)
-- [Lucide](https://lucide.dev/) (ícones)
-- [Vitest](https://vitest.dev/) e [Testing Library](https://testing-library.com/)
-- Deploy na [Vercel](https://vercel.com/)
+The site is available in English, Portuguese and Spanish, with light and dark themes, animations that respect the reduced motion preference and, of course, a rubber duck.
 
-## Como rodar
+**Visit:** https://www.tatielirb.com.br
 
-Precisa de Node.js 20.9 ou superior.
+## Tech stack
+
+- [Next.js](https://nextjs.org/) with static pages, [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/)-style components on top of [Radix](https://www.radix-ui.com/)
+- [next-intl](https://next-intl.dev/) (languages) and [next-themes](https://github.com/pacocoursey/next-themes) (themes)
+- [Lucide](https://lucide.dev/) (icons)
+- [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/)
+- Deployed on [Vercel](https://vercel.com/)
+
+## Getting started
+
+Requires Node.js 20.9 or later.
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
 ```
 
-| Comando | O que faz |
+| Command | What it does |
 |---|---|
-| `npm run build` | gera a versão de produção |
-| `npm run start` | serve a versão gerada |
+| `npm run build` | creates the production build |
+| `npm run start` | serves the production build |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | checagem de tipos |
-| `npm test` | testes uma vez |
-| `npm run test:watch` | testes em modo contínuo |
+| `npm run typecheck` | type checking |
+| `npm test` | runs the tests once |
+| `npm run test:watch` | runs the tests in watch mode |
 
-## Estrutura
+## Structure
 
 ```
-messages/            textos em pt, en e es
-public/projects/     imagens dos projetos
-src/app/             rotas, metadados, imagem de compartilhamento e sitemap
-src/components/ui/   componentes base do design system
-src/components/      cabeçalho, rodapé e seções
-src/content/         projetos, skills, serviços e links
-src/i18n/            configuração dos idiomas
-src/test/            testes
+messages/            copy in pt, en and es
+public/projects/     project images
+src/app/             routes, metadata, social image and sitemap
+src/components/ui/   design system base components
+src/components/      header, footer and sections
+src/content/         projects, skills, services and links
+src/i18n/            language setup
+src/test/            tests
 ```
 
-## Como editar o conteúdo
+## Editing content
 
-- **Textos:** edite os três arquivos em `messages/`. Os testes falham se faltar uma chave em algum idioma.
-- **Novo projeto:** coloque a imagem em `public/projects/`, adicione o item em `src/content/projects.ts` e o subtítulo, com o mesmo `id`, em `projects.items` nos três idiomas. Atualize o total de projetos nos testes.
-- **Cores e fontes:** os tokens dos dois temas ficam em `src/app/globals.css`.
+- **Copy:** edit the three files in `messages/`. Tests fail if any language is missing a key.
+- **New project:** add the image to `public/projects/`, the item to `src/content/projects.ts`, and its subtitle, under the same `id`, to `projects.items` in all three languages. Update the project total in the tests.
+- **Colors and fonts:** the tokens for both themes live in `src/app/globals.css`.

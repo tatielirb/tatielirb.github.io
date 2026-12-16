@@ -9,9 +9,6 @@ import { cn } from '@/lib/utils'
 export function ThemeToggle() {
   const t = useTranslations('common')
   const { resolvedTheme, setTheme } = useTheme()
-
-  // Os dois ícones ficam empilhados e a troca é feita por CSS, para o HTML do
-  // servidor não divergir.
   const icon = 'col-start-1 row-start-1 motion-safe:transition-all motion-safe:duration-500'
 
   return (
