@@ -4,10 +4,9 @@
     "description": "Portafolio de Tatieli Ramos, desarrolladora Full Stack."
   },
   "common": {
+    "backToTop": "Volver arriba",
     "language": "Idioma",
-    "toggleTheme": "Cambiar entre modo oscuro y claro",
-    "dark": "Oscuro",
-    "light": "Claro"
+    "toggleTheme": "Cambiar entre modo oscuro y claro"
   },
   "header": {
     "skip": "Saltar al contenido",
@@ -93,7 +92,8 @@
       "hard": "Hard skills",
       "soft": "Soft skills",
       "differentials": "Diferenciales",
-      "languages": "Idiomas"
+      "languages": "Idiomas",
+      "ai": "IA en el desarrollo"
     },
     "soft": {
       "leadership": "Liderazgo",
@@ -126,6 +126,12 @@
       "portuguese": "Portugués - Nativo",
       "english": "Inglés - Dominio profesional",
       "spanish": "Español - Principiante"
+    },
+    "ai": {
+      "agents": "Desarrollo con agentes de IA",
+      "promptEngineering": "Ingeniería de prompts",
+      "codeReview": "Revisión de código generado por IA",
+      "skillCreation": "Creación de skills para agentes de IA"
     }
   },
   "services": {
@@ -181,7 +187,7 @@
   "about": {
     "eyebrow": "// 01 sobre mí",
     "title": "Sobre mí",
-    "intro": "Soy desarrolladora front-end desde hace más de 10 años y, desde hace 8 meses, también trabajo en el back-end, en transición a Full Stack. En el front trabajo con React, Next.js, Vue.js, Nuxt y TypeScript. En el back, con Python y APIs REST.",
+    "intro": "Soy desarrolladora front-end desde hace más de 10 años y, desde hace 8 meses, también trabajo en el back-end, en transición a Full Stack. En el front trabajo con React, Next.js, Vue.js, Nuxt y TypeScript. En el back, con Python y APIs REST. También uso agentes y asistentes de IA en mi flujo de desarrollo, siempre revisando y validando lo que entregan.",
     "background": "Soy graduada en Sistemas para Internet por el Instituto de Tecnología Alcides Maya y tengo una especialización en User Experience por UniRitter. Mi experiencia incluye HTML, CSS, diseño responsivo, accesibilidad y desarrollo orientado a UX, para entregar interfaces limpias, eficientes y fluidas, desde recorridos simples hasta flujos complejos.",
     "values": "Creo firmemente en el aprendizaje continuo, me desenvuelvo bien en entornos colaborativos y disfruto resolviendo problemas que generan un impacto real.",
     "frontYears": "10+ años",

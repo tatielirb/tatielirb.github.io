@@ -34,12 +34,12 @@ export function Services() {
   return (
     <Section id="services" alt>
       <SectionHeader eyebrow={t('eyebrow')} title={t('title')} />
-      <ul className="grid-cards">
+      <ul className="grid-cards build-grid build-zoom-grid">
         {services.map(({ id, icon }, index) => {
           const Icon = icons[icon]
 
           return (
-            <li key={id} className="reveal">
+            <li key={id}>
               <Card interactive className="h-full">
                 <div
                   className={cn(

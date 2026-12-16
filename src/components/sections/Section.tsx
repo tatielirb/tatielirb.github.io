@@ -9,7 +9,7 @@ export function Section({
   ...props
 }: ComponentProps<'section'> & { alt?: boolean }) {
   return (
-    <section className={cn('scroll-mt-18 border-t', alt && 'bg-alt', className)} {...props}>
+    <section className={cn('scroll-mt-18 overflow-x-clip border-t', alt && 'bg-alt', className)} {...props}>
       <div className="container-page py-24">{children}</div>
     </section>
   )

@@ -74,16 +74,83 @@
     transform-origin: 50% 90%;
   }
 
-  .cursor-blink {
-    animation: blink 1s steps(2) infinite;
+  /* Escrita do código: cada letra aparece na sua vez, com o cursor junto. */
+  .typed {
+    --step: 30ms;
+    position: relative;
+    animation: appear 1ms calc(0.6s + var(--i) * var(--step)) both;
   }
 
-  /* Entrada ao rolar; sem suporte do navegador, o conteúdo aparece direto. */
+  .typed::after {
+    content: '';
+    position: absolute;
+    inset-block: 0.1em;
+    left: 100%;
+    width: 2px;
+    background: var(--primary);
+    opacity: 0;
+    animation: caret var(--step, 30ms) calc(0.6s + var(--i) * var(--step, 30ms));
+  }
+
+  /* O cursor final só aparece quando a escrita passa por ele. */
+  .cursor-blink {
+    --delay: calc(0.6s + var(--i) * 30ms);
+    animation:
+      appear 1ms var(--delay) both,
+      blink 1s steps(2) var(--delay) infinite;
+  }
+
+  /*
+   * O site se monta ao descer e se desmonta ao subir: o progresso de cada
+   * animação é a posição do elemento na tela. Só a parte de baixo da tela se
+   * mexe. Sem suporte do navegador, o conteúdo aparece direto.
+   * Usa `transform`, para não anular o `translate` do hover dos cards.
+   */
   @supports (animation-timeline: view()) {
-    .reveal {
+    .reveal,
+    .build-grid > *,
+    .build-zoom {
       animation: up linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 45%;
+    }
+
+    /* Peças que se encaixam, uma depois da outra. */
+    .build-grid > :nth-child(3n + 1) {
+      animation-name: from-left;
+    }
+
+    .build-grid > :nth-child(3n + 2) {
+      animation-range: entry 10% entry 55%;
+    }
+
+    .build-grid > :nth-child(3n) {
+      animation-name: from-right;
+      animation-range: entry 20% entry 65%;
+    }
+
+    .build-zoom,
+    .build-zoom-grid > * {
+      animation-name: zoom;
+    }
+
+    /* Etiquetas em sequência. `cover` dá mais percurso a elementos pequenos. */
+    .build-chips > * {
+      animation: pop linear backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 14%;
+    }
+
+    .build-chips > :nth-child(4n + 2) {
+      animation-range: cover 3% cover 17%;
+    }
+
+    .build-chips > :nth-child(4n + 3) {
+      animation-range: cover 6% cover 20%;
+    }
+
+    .build-chips > :nth-child(4n) {
+      animation-range: cover 9% cover 23%;
     }
 
     .eyebrow::before {
@@ -92,6 +159,34 @@
       animation-range: entry 0% entry 60%;
       transform-origin: left;
     }
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translate(-56px, 24px) rotate(-3deg);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translate(56px, 24px) rotate(3deg);
+  }
+}
+
+@keyframes zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
   }
 }
 
@@ -105,6 +200,19 @@
 @keyframes bob {
   50% {
     transform: translateY(-5px) rotate(-4deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes caret {
+  from,
+  to {
+    opacity: 1;
   }
 }
 

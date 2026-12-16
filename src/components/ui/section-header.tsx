@@ -17,7 +17,7 @@ export function SectionHeader({ eyebrow, title }: { eyebrow: string; title: stri
   return (
     <header className="mb-10">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="text-[40px]">{title}</h2>
+      <h2 className="reveal text-[40px]">{title}</h2>
     </header>
   )
 }

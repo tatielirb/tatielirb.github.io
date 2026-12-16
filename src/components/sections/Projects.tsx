@@ -19,9 +19,9 @@ export function Projects() {
   return (
     <Section id="projects" alt>
       <SectionHeader eyebrow={t('eyebrow')} title={t('title')} />
-      <ul className="grid-cards">
+      <ul className="grid-cards build-grid">
         {projects.slice(0, shown).map((project, index) => (
-          <li key={project.id} className="reveal">
+          <li key={project.id}>
             <ProjectCard project={project} position={index + 1} />
           </li>
         ))}

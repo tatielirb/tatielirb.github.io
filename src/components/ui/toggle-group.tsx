@@ -17,7 +17,7 @@ export function ToggleGroupItem({ className, ...props }: ComponentProps<typeof P
   return (
     <Primitive.Item
       className={cn(
-        'text-muted-foreground hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground min-h-11 min-w-11 cursor-pointer text-sm font-semibold first:rounded-l-[11px] last:rounded-r-[11px]',
+        'text-muted-foreground hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground min-h-[34px] min-w-9 cursor-pointer text-xs font-semibold first:rounded-l-[11px] last:rounded-r-[11px]',
         className,
       )}
       {...props}

@@ -59,7 +59,7 @@ export function Header() {
               </a>
             ))}
           </nav>
-          <div className="flex gap-3">
+          <div className="flex items-center gap-2">
             <LanguageSwitcher />
             <ThemeToggle />
           </div>

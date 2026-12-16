@@ -28,7 +28,7 @@ export function ProjectCard({ project, position }: { project: Project; position:
       </div>
       <h3 className="text-[28px] break-words uppercase">{project.title}</h3>
       <p className="text-muted-foreground mt-1.5">{t(`items.${project.id}`)}</p>
-      <ul className="mt-4 flex flex-wrap gap-2">
+      <ul className="build-chips mt-4 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <li key={tag}>
             <Chip>{tag}</Chip>

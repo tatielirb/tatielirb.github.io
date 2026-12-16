@@ -16,6 +16,7 @@ export const buttonVariants = cva(
       size: {
         default: 'min-h-12 px-6',
         sm: 'min-h-11 min-w-11 px-3.5',
+        icon: 'size-9',
       },
     },
     defaultVariants: { variant: 'primary', size: 'default' },
