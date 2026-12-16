@@ -2,7 +2,7 @@ import type messages from '@messages/pt.json'
 
 type Skills = typeof messages.skills
 
-export const hardSkills = ['Vue.js', 'Nuxt', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SASS', 'Tailwind CSS', 'Vuetify', 'Python', 'Node.js', 'REST APIs', 'Git', 'GitHub', 'GitLab', 'Docker', 'AWS', 'Storybook', 'Design Tokens', 'Testing Library', 'Vitest', 'Jest', 'GitHub Actions', 'CI/CD', 'ESLint', 'Prettier']
+export const hardSkills = ['Vue.js', 'Nuxt', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SASS', 'Tailwind CSS', 'Vuetify', 'Python', 'FastAPI', 'Node.js', 'REST APIs', 'Git', 'GitHub', 'GitLab', 'Docker', 'AWS', 'Storybook', 'Design Tokens', 'Testing Library', 'Vitest', 'Jest', 'GitHub Actions', 'CI/CD', 'ESLint', 'Prettier']
 
 export const aiTools = ['Claude', 'GitHub Copilot', 'Gemini', 'Kiro (AWS)']
 

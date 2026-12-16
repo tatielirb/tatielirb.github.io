@@ -26,12 +26,12 @@ export function ProjectCard({ project, position }: { project: Project; position:
           {project.company}
         </span>
       </div>
-      <h3 className="text-[28px] break-words uppercase">{project.title}</h3>
+      <h3 className="text-[22px] break-words uppercase">{project.title}</h3>
       <p className="text-muted-foreground mt-1.5">{t(`items.${project.id}`)}</p>
       <ul className="build-chips mt-4 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <li key={tag}>
-            <Chip>{tag}</Chip>
+            <Chip>{tag === 'Responsive' ? t('responsive') : tag}</Chip>
           </li>
         ))}
       </ul>
