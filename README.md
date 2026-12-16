@@ -1,64 +1,57 @@
-# Portfólio Tatieli Ramos Bento
+<p align="center">
+  <img src="public/duck.svg" alt="Rubber duck with a code symbol" width="128">
+</p>
 
-## Requirement
+# Tatieli Ramos Bento's Portfolio
 
-- [Node.js](https://nodejs.org/)
-- [NPM](https://www.npmjs.com/)
+Portfolio of a Full Stack developer with over ten years in front-end. It brings together my background, 45 projects you can filter by technology, skills (including AI-assisted development) and services.
 
-## Technologies
+The site is available in English, Portuguese and Spanish, with light and dark themes, animations that respect the reduced motion preference and, of course, a rubber duck.
 
-As tecnologias utilizadas neste projeto foram:
+**Visit:** https://www.tatielirb.com.br
 
-- [Node.js](https://nodejs.org/)
-- [React](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwindui](https://tailwindcss.com/)
-- [Heroicons](https://heroicons.com/outline)
-- [Jest](https://jestjs.io/)
-- [Testing Library](https://testing-library.com/)
-- [Axios](https://axios-http.com/ptbr/docs/intro)
+## Tech stack
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- [Next.js](https://nextjs.org/) with static pages, [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/)-style components on top of [Radix](https://www.radix-ui.com/)
+- [next-intl](https://next-intl.dev/) (languages) and [next-themes](https://github.com/pacocoursey/next-themes) (themes)
+- [Lucide](https://lucide.dev/) (icons)
+- [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/)
+- Deployed on [Vercel](https://vercel.com/)
 
-## Available Scripts
+## Getting started
 
-In the project directory, you can run:
+Requires Node.js 20.9 or later.
 
-`npm start`
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| Command | What it does |
+|---|---|
+| `npm run build` | creates the production build |
+| `npm run start` | serves the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | type checking |
+| `npm test` | runs the tests once |
+| `npm run test:watch` | runs the tests in watch mode |
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Structure
 
-`npm test`
+```
+messages/            copy in pt, en and es
+public/projects/     project images
+src/app/             routes, metadata, social image and sitemap
+src/components/ui/   design system base components
+src/components/      header, footer and sections
+src/content/         projects, skills, services and links
+src/i18n/            language setup
+src/test/            tests
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Editing content
 
-`npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-`npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Copy:** edit the three files in `messages/`. Tests fail if any language is missing a key.
+- **New project:** add the image to `public/projects/`, the item to `src/content/projects.ts`, and its subtitle, under the same `id`, to `projects.items` in all three languages. Update the project total in the tests.
+- **Colors and fonts:** the tokens for both themes live in `src/app/globals.css`.

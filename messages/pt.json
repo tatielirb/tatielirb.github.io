@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "title": "Tatieli Ramos — Desenvolvedora Full Stack",
+    "description": "Portfólio de Tatieli Ramos, desenvolvedora Full Stack."
+  },
+  "common": {
+    "backToTop": "Voltar ao topo",
+    "language": "Idioma",
+    "toggleTheme": "Alternar entre modo escuro e claro"
+  },
+  "header": {
+    "skip": "Pular para o conteúdo",
+    "home": "Tatieli Ramos, página inicial",
+    "logo": "Logo: pato de borracha com código",
+    "navLabel": "Principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "projects": "Projetos",
+    "skills": "Skills",
+    "services": "Serviços",
+    "contact": "Contato",
+    "about": "Sobre"
+  },
+  "hero": {
+    "eyebrow": "// olá, eu sou a Tatieli Ramos",
+    "title": "Desenvolvedora <blue>Full Stack</blue> com olhar de <purple>UX</purple>.",
+    "text": "Há mais de uma década construindo experiências na web. Especialista em front-end, venho expandindo para o back-end para conectar interfaces, lógica e arquitetura em soluções completas.",
+    "viewProjects": "Ver projetos",
+    "talk": "Vamos conversar",
+    "codeLabel": "Trecho de código descrevendo Tatieli como desenvolvedora full stack",
+    "duckComment": "// com meu pato"
+  },
+  "projects": {
+    "eyebrow": "// 02 projetos",
+    "title": "Projetos desenvolvidos para empresas",
+    "imageAlt": "Tela do projeto {name}",
+    "counter": "Mostrando {shown} de {total} projetos",
+    "loadMore": "Carregar mais projetos",
+    "allShown": "Todos os projetos estão na tela.",
+    "items": {
+      "portfolio-2026": "Novo portfólio",
+      "csp-omie": "Sistema interno",
+      "ds-omie": "Sistema interno",
+      "crm-omie": "Sistema interno",
+      "sharelink": "Site",
+      "tatielirb": "Portfólio",
+      "atlas-warren": "Sistema interno",
+      "warren": "Site da Warren",
+      "warren-login": "Plataforma do cliente Warren",
+      "seguindo-em-frente-petrobras": "Moving Forward 2017",
+      "now-w3haus": "Site do curso",
+      "samsung-nextinnovation": "Next Innovation",
+      "tintas-renner": "Site Decor",
+      "samsung-galaxy-a": "Galaxy A 2017",
+      "cartoriodeprotestors": "Site 2017",
+      "senar": "Expointer 2016",
+      "hackathon-petrobras": "Hackathon Petrobras 1ª edição",
+      "tintas-renner-majestic": "Site Majestic",
+      "anittaagenda": "Agenda temporária",
+      "musekeria": "Site 2016",
+      "favorita-planejado-2015": "Site 2015",
+      "inovacao-2015-fiergs": "2º Fórum de Inovação",
+      "tecnopuc-10anos": "Livro Década Digital",
+      "colcci-inverno2015": "Coleção de Inverno 2015",
+      "forum-web-site": "Coleção de Inverno 2015",
+      "colcci-spfw-2015": "Cobertura da Colcci no SPFW",
+      "elevato": "Montelupo",
+      "power-skinnyjeans-edition": "Site Power Skinny Jeans",
+      "ariaht": "Site 2015",
+      "danielcassin-natalmaisbonito2015": "Natal Mais Bonito 2015",
+      "dellanno-best-2015": "Campanha 2015",
+      "mudamundo": "Site 2015",
+      "pequenosvalentes-hmd": "Projeto HMD",
+      "dona-walk-run-paquetaesportes-2014": "Paquetá Esportes 2014",
+      "walkrun-paquetaesportes-2014": "Paquetá Esportes 2014",
+      "querovergol-paquetaesporte": "Campanha Paquetá Esportes, Copa do Mundo 2014",
+      "natalfavorita": "Campanha de Natal",
+      "sommer-sabrinasato": "Campanha da coleção 2015",
+      "new-moveis-sorte": "Sorte sua",
+      "tartoni": "Site promocional 2015",
+      "garmin-paquetaesportes": "Site 2014",
+      "sommer2015": "Campanha Verão 2016",
+      "minha-favorita": "Site de decoração",
+      "educarintercampios": "Site de escola",
+      "glaucciodutra": "Portfólio"
+    },
+    "responsive": "Responsivo",
+    "filterLabel": "Filtrar projetos por tecnologia",
+    "filterAll": "Todos"
+  },
+  "skills": {
+    "eyebrow": "// 03 skills",
+    "title": "Stack e habilidades",
+    "groups": {
+      "hard": "Hard skills",
+      "soft": "Soft skills",
+      "differentials": "Diferenciais",
+      "languages": "Idiomas",
+      "ai": "IA no desenvolvimento"
+    },
+    "soft": {
+      "leadership": "Liderança",
+      "communication": "Comunicação",
+      "problemSolving": "Resolução de problemas",
+      "criticalThinking": "Pensamento crítico",
+      "ownership": "Responsabilidade",
+      "collaboration": "Colaboração",
+      "mentoring": "Mentoria",
+      "adaptability": "Adaptabilidade",
+      "continuousLearning": "Aprendizado contínuo",
+      "strategicThinking": "Pensamento estratégico",
+      "productMindset": "Visão de produto"
+    },
+    "differentials": {
+      "frontendArchitecture": "Arquitetura front-end",
+      "designSystems": "Design Systems",
+      "componentLibraries": "Bibliotecas de componentes",
+      "accessibilityWcag": "Acessibilidade (WCAG 2.1)",
+      "performanceOptimization": "Otimização de performance",
+      "codeReview": "Code review",
+      "technicalLeadership": "Liderança técnica",
+      "agileMethodologies": "Metodologias ágeis",
+      "cleanCode": "Clean Code",
+      "developerExperience": "Developer Experience",
+      "monorepo": "Monorepo",
+      "seo": "SEO"
+    },
+    "languages": {
+      "portuguese": "Português - Nativo",
+      "english": "Inglês - Proficiência profissional",
+      "spanish": "Espanhol - Iniciante"
+    },
+    "ai": {
+      "agents": "Desenvolvimento com agentes de IA",
+      "promptEngineering": "Engenharia de prompt",
+      "codeReview": "Revisão de código gerado por IA",
+      "skillCreation": "Criação de skills para agentes de IA"
+    }
+  },
+  "services": {
+    "eyebrow": "// 04 serviços",
+    "title": "O que eu faço",
+    "items": {
+      "frontendDevelopment": {
+        "title": "Desenvolvimento Front-end",
+        "description": "Desenvolvimento de aplicações web escaláveis com Vue.js, React, TypeScript e arquitetura front-end moderna."
+      },
+      "frontendArchitecture": {
+        "title": "Arquitetura Front-end",
+        "description": "Organização de projetos, arquitetura escalável, monorepos, componentes reutilizáveis e boas práticas de engenharia."
+      },
+      "designSystems": {
+        "title": "Design Systems",
+        "description": "Criação e evolução de Design Systems, bibliotecas de componentes reutilizáveis, documentação no Storybook e design tokens."
+      },
+      "technicalConsulting": {
+        "title": "Consultoria técnica",
+        "description": "Code review, revisão de arquitetura, análise de performance e orientação técnica para times de desenvolvimento."
+      },
+      "uxProduct": {
+        "title": "UX e Produto",
+        "description": "Wireframes, melhorias de usabilidade, análise de fluxos de usuário e prototipação rápida para produtos digitais."
+      },
+      "accessibility": {
+        "title": "Acessibilidade",
+        "description": "Auditorias de acessibilidade, conformidade com a WCAG, interfaces inclusivas e implementação de acessibilidade."
+      },
+      "performanceOptimization": {
+        "title": "Otimização de performance",
+        "description": "Otimização de aplicações, melhorias de Core Web Vitals, lazy loading, otimização de renderização e redução de bundle."
+      },
+      "codeRescue": {
+        "title": "Resgate de código",
+        "description": "Refatoração de aplicações legadas, correção de bugs, modernização e migração para tecnologias front-end modernas."
+      },
+      "responsiveInterfaces": {
+        "title": "Interfaces responsivas",
+        "description": "Interfaces responsivas otimizadas para desktop, tablet e mobile, com foco em usabilidade e performance."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "// 05 contato",
+    "title": "Tem um projeto em mente?",
+    "text": "Me conta a ideia, vamos fazer o código funcionar."
+  },
+  "footer": {
+    "text": "© {year} Tatieli Ramos"
+  },
+  "about": {
+    "eyebrow": "// 01 sobre",
+    "title": "Sobre mim",
+    "intro": "Sou desenvolvedora Front-end há mais de 10 anos, com experiência na construção de aplicações web escaláveis, acessíveis e orientadas à experiência do usuário. Mais recentemente, venho expandindo minha atuação para o Back-end, trabalhando com Python e APIs REST e evoluindo minha jornada rumo ao desenvolvimento Full Stack.",
+    "background": "Sou formada em Sistemas para Internet pelo Instituto de Tecnologia Alcides Maya e especialista em User Experience pela UniRitter. Valorizo o aprendizado contínuo, a colaboração e a troca de conhecimento. Gosto de desafios que exigem pensamento crítico, autonomia e soluções capazes de gerar impacto real.",
+    "frontYears": "10+ anos",
+    "frontLabel": "Front-end",
+    "backStatus": "Em evolução",
+    "backLabel": "Back-end · Python e APIs REST",
+    "front": "No Front-end, trabalho principalmente com React, Next.js, Vue.js, Nuxt e TypeScript. Minha experiência também abrange HTML, CSS, design responsivo, acessibilidade e princípios de UX, sempre buscando criar interfaces intuitivas, eficientes e consistentes, desde jornadas simples até fluxos complexos.",
+    "ai": "No dia a dia, trabalho com agentes e assistentes de IA para implementar, analisar, documentar e resolver problemas. Eles aceleram o processo, mas a decisão é minha: reviso e valido tudo antes de entregar."
+  }
+}
