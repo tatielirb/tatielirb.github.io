@@ -12,4 +12,4 @@ export const differentials: (keyof Skills['differentials'])[] = ['frontendArchit
 
 export const languages: (keyof Skills['languages'])[] = ['portuguese', 'english', 'spanish']
 
-export const heroStack = ['React', 'Next.js', 'TypeScript', 'Python', 'API REST']
+export const heroStack = ['React', 'Next.js', 'Vue.js', 'Nuxt', 'TypeScript', 'Python', 'API REST']

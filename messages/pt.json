@@ -176,12 +176,12 @@
     "text": "Me conta a ideia, vamos fazer o código (e o pato) funcionar."
   },
   "footer": {
-    "text": "© {year} Tatieli Ramos · Feito com Next.js"
+    "text": "© {year} Tatieli Ramos"
   },
   "about": {
     "eyebrow": "// 01 sobre",
     "title": "Sobre mim",
-    "intro": "Sou desenvolvedora front-end há mais de 10 anos e, há 8 meses, também atuo no back-end, em transição para Full Stack. No front, trabalho com React, Next.js, Vue.js e TypeScript. No back, com Python e APIs REST.",
+    "intro": "Sou desenvolvedora front-end há mais de 10 anos e, há 8 meses, também atuo no back-end, em transição para Full Stack. No front, trabalho com React, Next.js, Vue.js, Nuxt e TypeScript. No back, com Python e APIs REST.",
     "background": "Sou formada em Sistemas para Internet pelo Instituto de Tecnologia Alcides Maya e tenho especialização em User Experience pela UniRitter. Minha experiência inclui HTML, CSS, design responsivo, acessibilidade e desenvolvimento orientado a UX, para entregar interfaces limpas, eficientes e fluidas, de jornadas simples a fluxos complexos.",
     "values": "Acredito muito no aprendizado contínuo, me dou bem em ambientes colaborativos e gosto de resolver problemas que geram impacto real.",
     "frontYears": "10+ anos",

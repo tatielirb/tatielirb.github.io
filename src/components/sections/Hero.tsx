@@ -59,7 +59,7 @@ export function Hero() {
             <div className="px-6 pt-5 pb-7 break-words">
               <div><Key>const</Key> tati = {'{'}</div>
               <div className="pl-6">role: <Text>&quot;Full Stack&quot;</Text>,</div>
-              <div className="pl-6">front: [<Text>&quot;React&quot;</Text>, <Text>&quot;Next.js&quot;</Text>, <Text>&quot;TypeScript&quot;</Text>],</div>
+              <div className="pl-6">front: [<Text>&quot;React&quot;</Text>, <Text>&quot;Next.js&quot;</Text>, <Text>&quot;Vue.js&quot;</Text>, <Text>&quot;Nuxt&quot;</Text>, <Text>&quot;TypeScript&quot;</Text>],</div>
               <div className="pl-6">back: [<Text>&quot;Python&quot;</Text>, <Text>&quot;API REST&quot;</Text>],</div>
               <div className="pl-6">ux: <Key>true</Key>,</div>
               <div className="pl-6">

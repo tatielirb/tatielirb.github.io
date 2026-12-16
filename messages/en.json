@@ -176,12 +176,12 @@
     "text": "Tell me your idea and let's get the code (and the duck) working."
   },
   "footer": {
-    "text": "© {year} Tatieli Ramos · Built with Next.js"
+    "text": "© {year} Tatieli Ramos"
   },
   "about": {
     "eyebrow": "// 01 about",
     "title": "About me",
-    "intro": "I've been a front-end developer for over 10 years and, for the past 8 months, I've also been working on the back end, moving into Full Stack. On the front end I work with React, Next.js, Vue.js and TypeScript. On the back end, with Python and REST APIs.",
+    "intro": "I've been a front-end developer for over 10 years and, for the past 8 months, I've also been working on the back end, moving into Full Stack. On the front end I work with React, Next.js, Vue.js, Nuxt and TypeScript. On the back end, with Python and REST APIs.",
     "background": "I have a degree in Internet Systems from Alcides Maya Institute of Technology and a specialization in User Experience from UniRitter. My background includes HTML, CSS, responsive design, accessibility and UX driven development, to deliver clean, efficient and seamless interfaces, from simple journeys to complex flows.",
     "values": "I'm a strong believer in continuous learning, I thrive in collaborative environments and enjoy solving problems that make a real impact.",
     "frontYears": "10+ years",

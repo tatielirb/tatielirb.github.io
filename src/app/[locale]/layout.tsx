@@ -15,6 +15,9 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
+// Regera as páginas uma vez por dia, para o ano do rodapé virar sem novo deploy.
+export const revalidate = 86400
+
 export const viewport: Viewport = { themeColor: '#0b0b14' }
 
 export async function generateMetadata({
