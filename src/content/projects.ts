@@ -14,7 +14,7 @@ export const projects: Project[] = [
     id: 'portfolio-2026',
     title: 'Tatieli Ramos',
     company: 'Tatieli',
-    image: '/projects/portfolio-2026.jpg',
+    image: '/projects/portfolio-2026-v2.jpg',
     tags: ['Next.js', 'React', 'UX'],
   },
   {
