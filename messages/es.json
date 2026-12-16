@@ -182,7 +182,7 @@
   "contact": {
     "eyebrow": "// 05 contacto",
     "title": "¿Tienes un proyecto en mente?",
-    "text": "Cuéntame tu idea y hagamos funcionar el código (y el pato)."
+    "text": "Cuéntame tu idea y hagamos funcionar el código."
   },
   "footer": {
     "text": "© {year} Tatieli Ramos"
