@@ -7,7 +7,7 @@ export function About() {
   const t = useTranslations('about')
   const experience = [
     { value: t('frontYears'), label: t('frontLabel'), color: 'text-primary' },
-    { value: t('backMonths'), label: t('backLabel'), color: 'text-highlight' },
+    { value: t('backStatus'), label: t('backLabel'), color: 'text-highlight' },
   ]
 
   return (
@@ -16,8 +16,9 @@ export function About() {
       <div className="flex flex-wrap gap-14">
         <div className="reveal text-muted-foreground min-w-0 flex-[2_1_420px] space-y-4 text-[17px]">
           <p>{t('intro')}</p>
+          <p>{t('front')}</p>
+          <p>{t('ai')}</p>
           <p>{t('background')}</p>
-          <p>{t('values')}</p>
         </div>
         <ul className="flex min-w-0 flex-[1_1_220px] flex-col gap-5">
           {experience.map((item) => (

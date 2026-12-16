@@ -112,7 +112,7 @@
       "frontendArchitecture": "Frontend Architecture",
       "designSystems": "Design Systems",
       "componentLibraries": "Component Libraries",
-      "accessibilityWcag": "Accessibility (WCAG)",
+      "accessibilityWcag": "Accessibility (WCAG 2.1)",
       "performanceOptimization": "Performance Optimization",
       "codeReview": "Code Review",
       "technicalLeadership": "Technical Leadership",
@@ -187,12 +187,13 @@
   "about": {
     "eyebrow": "// 01 about",
     "title": "About me",
-    "intro": "I've been a front-end developer for over 10 years and, for the past 8 months, I've also been working on the back end, moving into Full Stack. On the front end I work with React, Next.js, Vue.js, Nuxt and TypeScript. On the back end, with Python and REST APIs. I also use AI agents and assistants in my development workflow, always reviewing and validating what they deliver.",
-    "background": "I have a degree in Internet Systems from Alcides Maya Institute of Technology and a specialization in User Experience from UniRitter. My background includes HTML, CSS, responsive design, accessibility and UX driven development, to deliver clean, efficient and seamless interfaces, from simple journeys to complex flows.",
-    "values": "I'm a strong believer in continuous learning, I thrive in collaborative environments and enjoy solving problems that make a real impact.",
+    "intro": "I've been a Front-end developer for over 10 years, with experience building web applications that are scalable, accessible and focused on user experience. More recently, I've been expanding into the Back-end, working with Python and REST APIs and moving further along my path to Full Stack development.",
+    "background": "I hold a degree in Internet Systems from Instituto de Tecnologia Alcides Maya and a specialization in User Experience from UniRitter. I value continuous learning, collaboration and knowledge sharing. I enjoy challenges that call for critical thinking, autonomy and solutions that make a real impact.",
     "frontYears": "10+ years",
     "frontLabel": "Front end",
-    "backMonths": "8 months",
-    "backLabel": "Back end"
+    "backStatus": "Growing",
+    "backLabel": "Back end · Python and REST APIs",
+    "front": "On the Front-end, I work mainly with React, Next.js, Vue.js, Nuxt and TypeScript. My experience also covers HTML, CSS, responsive design, accessibility and UX principles, always aiming to create interfaces that are intuitive, efficient and consistent, from simple journeys to complex flows.",
+    "ai": "Day to day, I work with AI agents and assistants to implement, analyze, document and solve problems. They speed up the process, but the call is mine: I review and validate everything before delivering it."
   }
 }

@@ -21,7 +21,7 @@ export function Skills() {
       <SectionHeader eyebrow={t('eyebrow')} title={t('title')} />
       <div className="grid-cards">
         {groups.map((group, index) => (
-          <Card key={group.tag} interactive className={cn('reveal', index < 2 && 'col-span-full')}>
+          <Card key={group.tag} interactive className={cn('reveal', (group.tag === 'hard' || group.tag === 'lang') && 'col-span-full')}>
             <span className="text-muted-foreground font-mono text-[13px]">{`// ${group.tag}`}</span>
             <h3 className={cn('mt-1 mb-4.5 text-[22px]', index % 2 ? 'text-highlight' : 'text-primary')}>
               {group.title}
