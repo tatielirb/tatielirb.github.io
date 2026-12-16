@@ -326,3 +326,19 @@ export const projects: Project[] = [
     tags: ['WordPress', 'HTML', 'CSS', 'JavaScript', 'Responsive'],
   },
 ]
+
+export type Filter = { id: string; label: string | null; tags: string[] }
+
+export const filters: Filter[] = [
+  { id: 'all', label: null, tags: [] },
+  { id: 'vue', label: 'Vue.js', tags: ['Vue.js'] },
+  { id: 'react', label: 'React / Next.js', tags: ['React', 'Next.js'] },
+  { id: 'typescript', label: 'TypeScript', tags: ['TypeScript'] },
+  { id: 'python', label: 'Python', tags: ['Python'] },
+  { id: 'wordpress', label: 'WordPress', tags: ['WordPress'] },
+]
+
+export function filterProjects({ tags }: Filter) {
+  if (!tags.length) return projects
+  return projects.filter((project) => project.tags.some((tag) => tags.includes(tag)))
+}

@@ -25,4 +25,26 @@ describe('Projects', () => {
     expect(cards()).toBe(45)
     expect(screen.getByText(pt.projects.allShown)).toBeTruthy()
   })
+
+  it('filtra por tecnologia e volta aos 6 primeiros', () => {
+    render(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <Projects />
+      </NextIntlClientProvider>,
+    )
+    const cards = () => screen.getAllByRole('heading', { level: 3 }).length
+    const filter = (name: RegExp) => screen.getByRole('button', { name })
+
+    fireEvent.click(screen.getByRole('button', { name: pt.projects.loadMore }))
+    fireEvent.click(filter(/^Vue\.js/))
+
+    expect(filter(/^Vue\.js/).getAttribute('aria-pressed')).toBe('true')
+    expect(cards()).toBe(6)
+
+    fireEvent.click(filter(/^Python/))
+    expect(cards()).toBe(2)
+
+    fireEvent.click(filter(/^Todos/))
+    expect(cards()).toBe(6)
+  })
 })

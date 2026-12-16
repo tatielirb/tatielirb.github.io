@@ -84,7 +84,9 @@
       "educarintercampios": "School Website",
       "glaucciodutra": "Portfolio"
     },
-    "responsive": "Responsive"
+    "responsive": "Responsive",
+    "filterLabel": "Filter projects by technology",
+    "filterAll": "All"
   },
   "skills": {
     "eyebrow": "// 03 skills",

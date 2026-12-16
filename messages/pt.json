@@ -84,7 +84,9 @@
       "educarintercampios": "Site de escola",
       "glaucciodutra": "Portfólio"
     },
-    "responsive": "Responsivo"
+    "responsive": "Responsivo",
+    "filterLabel": "Filtrar projetos por tecnologia",
+    "filterAll": "Todos"
   },
   "skills": {
     "eyebrow": "// 03 skills",
