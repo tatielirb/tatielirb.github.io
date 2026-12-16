@@ -2,7 +2,6 @@
 
 @custom-variant light (&:where(.light, .light *));
 
-/* Escuro é o padrão; .light sobrescreve. */
 :root {
   color-scheme: dark;
   --background: #0b0b14;
@@ -55,7 +54,6 @@
   --radius-lg: 16px;
 }
 
-/* Animações só para quem não pediu "reduzir movimento". */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -74,7 +72,6 @@
     transform-origin: 50% 90%;
   }
 
-  /* Escrita do código: cada letra aparece na sua vez, com o cursor junto. */
   .typed {
     --step: 30ms;
     position: relative;
@@ -92,7 +89,6 @@
     animation: caret var(--step, 30ms) calc(0.6s + var(--i) * var(--step, 30ms));
   }
 
-  /* O cursor final só aparece quando a escrita passa por ele. */
   .cursor-blink {
     --delay: calc(0.6s + var(--i) * 30ms);
     animation:
@@ -100,12 +96,7 @@
       blink 1s steps(2) var(--delay) infinite;
   }
 
-  /*
-   * O site se monta ao descer e se desmonta ao subir: o progresso de cada
-   * animação é a posição do elemento na tela. Só a parte de baixo da tela se
-   * mexe. Sem suporte do navegador, o conteúdo aparece direto.
-   * Usa `transform`, para não anular o `translate` do hover dos cards.
-   */
+  /* `transform`, para não anular o `translate` do hover dos cards. */
   @supports (animation-timeline: view()) {
     .reveal,
     .build-grid > *,
@@ -115,7 +106,6 @@
       animation-range: entry 0% entry 45%;
     }
 
-    /* Peças que se encaixam, uma depois da outra. */
     .build-grid > :nth-child(3n + 1) {
       animation-name: from-left;
     }
@@ -134,7 +124,7 @@
       animation-name: zoom;
     }
 
-    /* Etiquetas em sequência. `cover` dá mais percurso a elementos pequenos. */
+    /* `cover` dá mais percurso a elementos pequenos. */
     .build-chips > * {
       animation: pop linear backwards;
       animation-timeline: view();

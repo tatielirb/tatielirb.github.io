@@ -11,7 +11,6 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener('scroll', onChange)
 }
 
-/** Atalho flutuante para o topo; aparece depois de rolar uma tela. */
 export function BackToTop() {
   const t = useTranslations('common')
   const visible = useSyncExternalStore(

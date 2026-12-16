@@ -25,7 +25,6 @@ export const buttonVariants = cva(
 
 type ButtonProps = ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
-    /** Aplica o estilo no filho, por exemplo um link. */
     asChild?: boolean
   }
 

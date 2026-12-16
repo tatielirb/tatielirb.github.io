@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
-/** Faixa de seção com âncora, borda e espaçamento padrão. */
 export function Section({
   alt = false,
   className,

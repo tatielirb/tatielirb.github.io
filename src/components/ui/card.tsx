@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
 type CardProps = ComponentProps<'div'> & {
-  /** Destaca o card no hover. Não torna o card clicável. */
   interactive?: boolean
 }
 

@@ -2,7 +2,6 @@ import type messages from '@messages/pt.json'
 
 type ServiceId = keyof typeof messages.services.items
 
-/** Nomes dos ícones no Lucide. */
 export type ServiceIcon =
   | 'app-window'
   | 'layers'

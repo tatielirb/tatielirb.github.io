@@ -9,10 +9,6 @@ const list = (items: string[]): Token[] =>
 
 const position = (index: number) => ({ '--i': index }) as CSSProperties
 
-/**
- * Trecho de código do hero, escrito letra por letra. O texto já vem inteiro no
- * HTML e só a visibilidade é animada em CSS, então nada muda de lugar.
- */
 export function CodeSnippet({ comment }: { comment: string }) {
   const lines: Token[][] = [
     [key('const'), [' tati = {']],
