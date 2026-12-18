@@ -9,6 +9,7 @@ import { CodeSnippet } from './CodeSnippet'
 
 export function Hero() {
   const t = useTranslations('hero')
+  const common = useTranslations('common')
 
   return (
     <section id="top" className="relative scroll-mt-20 overflow-hidden">
@@ -57,7 +58,12 @@ export function Hero() {
               <CodeSnippet comment={t('duckComment')} />
             </div>
           </Card>
-          <Duck width={84} height={84} className="duck-bob absolute right-7 -bottom-11" />
+          <div className="duck-spot absolute right-7 -bottom-11">
+            <span aria-hidden className="duck-quack">
+              {common('quack')}
+            </span>
+            <Duck width={84} height={84} className="duck-bob" />
+          </div>
         </div>
       </div>
     </section>

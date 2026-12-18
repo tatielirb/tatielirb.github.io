@@ -6,7 +6,8 @@
   "common": {
     "backToTop": "Back to top",
     "language": "Language",
-    "toggleTheme": "Switch between dark and light mode"
+    "toggleTheme": "Switch between dark and light mode",
+    "quack": "Quack quack!"
   },
   "header": {
     "skip": "Skip to content",

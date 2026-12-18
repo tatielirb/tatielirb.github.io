@@ -6,7 +6,8 @@
   "common": {
     "backToTop": "Voltar ao topo",
     "language": "Idioma",
-    "toggleTheme": "Alternar entre modo escuro e claro"
+    "toggleTheme": "Alternar entre modo escuro e claro",
+    "quack": "Quá quá!"
   },
   "header": {
     "skip": "Pular para o conteúdo",
