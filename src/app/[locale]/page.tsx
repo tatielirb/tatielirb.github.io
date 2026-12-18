@@ -2,6 +2,7 @@ import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { BackToTop } from '@/components/BackToTop'
+import { WalkingDuck } from '@/components/WalkingDuck'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { About } from '@/components/sections/About'
@@ -38,6 +39,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       </main>
       <Footer />
       <BackToTop />
+      <WalkingDuck />
     </>
   )
 }
