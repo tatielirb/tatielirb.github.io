@@ -26,6 +26,7 @@ describe('WalkingDuck', () => {
 
     act(() => void vi.advanceTimersByTime(10_000))
     expect(walking(container)).not.toBeNull()
+    expect(container.querySelectorAll('.duck-drop').length).toBeGreaterThan(2)
   })
 
   it('sorteia o sentido e some ao terminar a caminhada', () => {
@@ -75,5 +76,21 @@ describe('WalkingDuck', () => {
     expect(screen.queryByText(pt.common.quack)).toBeNull()
     act(() => void vi.advanceTimersByTime(16_000))
     expect(walking(container)).toBeNull()
+  })
+
+  it('no toque, para por um tempo e volta a andar sozinho, sem precisar segurar', () => {
+    const { container } = render(<WalkingDuck />, { wrapper })
+    act(() => void vi.advanceTimersByTime(10_000))
+    const duck = walking(container)!
+
+    fireEvent.pointerDown(duck, { pointerType: 'touch' })
+    fireEvent.pointerUp(duck, { pointerType: 'touch' })
+    fireEvent.pointerLeave(duck, { pointerType: 'touch' })
+    expect(screen.getByText(pt.common.quack)).toBeTruthy()
+    expect(duck.hasAttribute('data-stopped')).toBe(true)
+
+    act(() => void vi.advanceTimersByTime(2_600))
+    expect(screen.queryByText(pt.common.quack)).toBeNull()
+    expect(duck.hasAttribute('data-stopped')).toBe(false)
   })
 })
