@@ -47,4 +47,31 @@ describe('Projects', () => {
     fireEvent.click(filter(/^Todos/))
     expect(cards()).toBe(6)
   })
+
+  it('abre os detalhes do projeto num modal e fecha', () => {
+    render(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <Projects />
+      </NextIntlClientProvider>,
+    )
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Tatieli Ramos' })[0])
+    const dialog = screen.getByRole('dialog')
+
+    expect(dialog.textContent).toContain(pt.projects.details['portfolio-2026'].challenge)
+
+    fireEvent.click(screen.getByRole('button', { name: pt.projects.modal.close }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('só os projetos com detalhes são clicáveis', () => {
+    render(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <Projects />
+      </NextIntlClientProvider>,
+    )
+
+    expect(screen.queryByRole('button', { name: 'Sharelink' })).toBeNull()
+    expect(screen.getAllByText(`${pt.projects.modal.open} →`).length).toBe(5)
+  })
 })

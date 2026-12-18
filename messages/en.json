@@ -87,7 +87,54 @@
     },
     "responsive": "Responsive",
     "filterLabel": "Filter projects by technology",
-    "filterAll": "All"
+    "filterAll": "All",
+    "modal": {
+      "open": "View details",
+      "close": "Close",
+      "context": "Context",
+      "role": "My role",
+      "challenge": "Challenge",
+      "solution": "Solution",
+      "result": "Result",
+      "stack": "Tech"
+    },
+    "details": {
+      "portfolio-2026": {
+        "context": "A full redesign of my portfolio to present my work in a clearer, faster and more accessible way.",
+        "role": "Design and development from start to finish: Figma prototype, components, copy and release.",
+        "challenge": "Showing more than a decade of projects without making the site heavy or confusing, in three languages with light and dark themes.",
+        "solution": "Next.js with static pages, reusable components, color tokens for both themes, a technology filter and CSS-only animations that respect users who prefer less motion.",
+        "result": "A fast, accessible and easy-to-maintain site in Portuguese, English and Spanish, with its own identity."
+      },
+      "csp-omie": {
+        "context": "Internal tool for the Customer Success team to prioritize opportunities and customers by relevance, with AI support and updated AWS support tooling.",
+        "role": "Created the front-end architecture, organized in modules and components, made the technical decisions on the stack and the data-loading library, applied the new Design System and built the screens and features.",
+        "challenge": "Delivering in a short time without giving up quality and reliability of the generated data.",
+        "result": "Delivered in 1 month, on the deadline promised to the company board."
+      },
+      "ds-omie": {
+        "context": "The company’s internal component library.",
+        "role": "Organized the architecture, handled the migration and built new components.",
+        "challenge": "Creating the architecture and applying the existing components inside the legacy system, in two versions: Vue 2 and Vue 3.",
+        "result": "Storybook documentation to guide the teams and make the components easy to use."
+      },
+      "crm-omie": {
+        "context": "Internal project supporting the sales team and the training on Omie’s ERP.",
+        "role": "Development of new features, bug fixing and writing documentation.",
+        "result": "Delivery of new features."
+      },
+      "tatielirb": {
+        "context": "The previous version of my portfolio, with the same goal as the new one: presenting my work in a clear and accessible way.",
+        "role": "Design and development from start to finish, including components, copy and release."
+      },
+      "atlas-warren": {
+        "context": "Internal project to run the investment firm’s daily operations workflow.",
+        "role": "Built the front-end architecture, chose the stack and technologies, developed the platform, migrated more than 200 screens and implemented the single sign-on required by the security team.",
+        "challenge": "Migrating more than 200 pages and flows without stopping operations, decoupling the front end from the back end and staying faithful to the existing processes.",
+        "solution": "A new system using the company’s Design System, with new and legacy flows rebuilt with an updated look and better performance.",
+        "result": "Delivery of the platform with new features and the legacy ones."
+      }
+    }
   },
   "skills": {
     "eyebrow": "// 03 skills",

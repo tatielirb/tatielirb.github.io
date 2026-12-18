@@ -5,7 +5,9 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
 import { filterProjects, filters } from '@/content/projects'
+import type { Project } from '@/content/projects'
 import { ProjectCard } from './ProjectCard'
+import { ProjectDialog } from './ProjectDialog'
 import { Section } from './Section'
 
 const STEP = 6
@@ -13,6 +15,7 @@ const STEP = 6
 export function Projects() {
   const t = useTranslations('projects')
   const [count, setCount] = useState(STEP)
+  const [selected, setSelected] = useState<Project | null>(null)
   const [filter, setFilter] = useState(filters[0])
   const projects = filterProjects(filter)
   const total = projects.length
@@ -42,7 +45,7 @@ export function Projects() {
       <ul className="grid-cards build-grid">
         {projects.slice(0, shown).map((project, index) => (
           <li key={project.id}>
-            <ProjectCard project={project} position={index + 1} />
+            <ProjectCard project={project} position={index + 1} onOpen={() => setSelected(project)} />
           </li>
         ))}
       </ul>
@@ -64,6 +67,7 @@ export function Projects() {
           <p className="text-muted-foreground">{t('allShown')}</p>
         )}
       </div>
+      <ProjectDialog project={selected} onClose={() => setSelected(null)} />
     </Section>
   )
 }

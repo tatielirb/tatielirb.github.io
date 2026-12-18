@@ -87,7 +87,54 @@
     },
     "responsive": "Responsivo",
     "filterLabel": "Filtrar proyectos por tecnología",
-    "filterAll": "Todos"
+    "filterAll": "Todos",
+    "modal": {
+      "open": "Ver detalles",
+      "close": "Cerrar",
+      "context": "Contexto",
+      "role": "Mi rol",
+      "challenge": "Desafío",
+      "solution": "Solución",
+      "result": "Resultado",
+      "stack": "Tecnologías"
+    },
+    "details": {
+      "portfolio-2026": {
+        "context": "Un rediseño completo de mi portafolio para presentar mi trabajo de forma más clara, rápida y accesible.",
+        "role": "Diseño y desarrollo de principio a fin: prototipo en Figma, componentes, textos y publicación.",
+        "challenge": "Mostrar más de una década de proyectos sin que el sitio quede pesado ni confuso, en tres idiomas y con tema claro y oscuro.",
+        "solution": "Next.js con páginas estáticas, componentes reutilizables, colores definidos por tokens para los dos temas, filtro por tecnología y animaciones solo con CSS, respetando a quien prefiere menos movimiento.",
+        "result": "Un sitio rápido, accesible y fácil de mantener, en portugués, inglés y español, con identidad propia."
+      },
+      "csp-omie": {
+        "context": "Sistema interno del equipo de Customer Success para priorizar oportunidades y clientes por relevancia, con apoyo de IA y con la actualización de herramientas de atención de AWS.",
+        "role": "Creación de la arquitectura de front-end, organizada en módulos y componentes, decisión técnica del stack y de la biblioteca de carga de datos, aplicación del nuevo Design System y desarrollo de las pantallas y funcionalidades.",
+        "challenge": "Entregar en poco tiempo sin renunciar a la calidad y a la confiabilidad de los datos generados.",
+        "result": "Entrega en 1 mes, dentro del plazo prometido al consejo de la empresa."
+      },
+      "ds-omie": {
+        "context": "Biblioteca de componentes internos de la empresa.",
+        "role": "Organización de la arquitectura, migración y desarrollo de nuevos componentes.",
+        "challenge": "Crear la arquitectura y aplicar los componentes ya existentes dentro del sistema antiguo, en dos versiones: Vue 2 y Vue 3.",
+        "result": "Documentación en Storybook para orientar y facilitar el uso por parte de los equipos."
+      },
+      "crm-omie": {
+        "context": "Proyecto interno de apoyo al equipo de ventas y a las capacitaciones del ERP de Omie.",
+        "role": "Desarrollo de nuevas funcionalidades, corrección de bugs y creación de documentación.",
+        "result": "Entrega de nuevas funcionalidades."
+      },
+      "tatielirb": {
+        "context": "La versión anterior de mi portafolio, con la misma propuesta que el nuevo: presentar mi trabajo de forma clara y accesible.",
+        "role": "Diseño y desarrollo de principio a fin, con componentes, textos y publicación."
+      },
+      "atlas-warren": {
+        "context": "Proyecto interno para ejecutar el flujo de operaciones diarias de la gestora de inversiones.",
+        "role": "Construcción de la arquitectura de front-end, decisión del stack y de las tecnologías, desarrollo, migración de más de 200 pantallas e implementación del inicio de sesión único exigido por el equipo de seguridad.",
+        "challenge": "Migrar más de 200 páginas y flujos sin detener la operación, desacoplando el front-end del back-end y manteniendo la adherencia a los procesos existentes.",
+        "solution": "Un sistema nuevo, con el Design System de la empresa aplicado y flujos nuevos y antiguos recreados con un visual actualizado y más optimización.",
+        "result": "Entrega de la plataforma con nuevas funcionalidades y las funcionalidades antiguas."
+      }
+    }
   },
   "skills": {
     "eyebrow": "// 03 skills",

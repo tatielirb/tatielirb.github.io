@@ -4,11 +4,14 @@ import { Card } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
 import type { Project } from '@/content/projects'
 
-export function ProjectCard({ project, position }: { project: Project; position: number }) {
+type Props = { project: Project; position: number; onOpen: () => void }
+
+export function ProjectCard({ project, position, onOpen }: Props) {
   const t = useTranslations('projects')
+  const hasDetails = t.has(`details.${project.id}.context` as Parameters<typeof t>[0])
 
   return (
-    <Card interactive className="flex h-full flex-col p-5">
+    <Card interactive={hasDetails} className="relative flex h-full flex-col p-5">
       <div className="bg-background relative mb-5 aspect-16/10 overflow-hidden rounded-sm border">
         <Image
           src={project.image}
@@ -19,14 +22,24 @@ export function ProjectCard({ project, position }: { project: Project; position:
         />
       </div>
       <div className="mb-2.5 flex items-center justify-between gap-3">
-        <span className="text-muted-foreground font-mono text-sm">
-          {String(position).padStart(2, '0')}
-        </span>
+        <span className="text-muted-foreground font-mono text-sm">{String(position).padStart(2, '0')}</span>
         <span className="text-highlight before:bg-highlight inline-flex items-center gap-2 text-[15px] font-semibold before:size-2 before:rounded-full">
           {project.company}
         </span>
       </div>
-      <h3 className="text-[22px] break-words uppercase">{project.title}</h3>
+      <h3 className="text-[22px] break-words uppercase">
+        {hasDetails ? (
+          <button
+            type="button"
+            onClick={onOpen}
+            className="cursor-pointer text-left uppercase after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
+          >
+            {project.title}
+          </button>
+        ) : (
+          project.title
+        )}
+      </h3>
       <p className="text-muted-foreground mt-1.5">{t(`items.${project.id}`)}</p>
       <ul className="build-chips mt-4 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
@@ -35,6 +48,7 @@ export function ProjectCard({ project, position }: { project: Project; position:
           </li>
         ))}
       </ul>
+      {hasDetails && <span className="text-primary mt-auto pt-5 font-mono text-sm">{t('modal.open')} →</span>}
     </Card>
   )
 }

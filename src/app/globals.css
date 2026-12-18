@@ -204,6 +204,14 @@
     animation-play-state: paused;
   }
 
+  .dialog-overlay[data-state='open'] {
+    animation: fade-in 0.2s;
+  }
+
+  .dialog-content[data-state='open'] {
+    animation: dialog-in 0.25s;
+  }
+
   .duck-quack {
     animation: quack 0.45s both;
   }
@@ -278,6 +286,19 @@
   fill: var(--primary);
   opacity: 0;
   pointer-events: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
 }
 
 @keyframes splash {
