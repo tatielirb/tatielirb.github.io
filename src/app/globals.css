@@ -174,6 +174,10 @@
     left: 0;
     z-index: 5;
     animation: var(--walk-duration, 16s) linear forwards;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    touch-action: manipulation;
   }
 
   .duck-walk-ltr {
@@ -185,12 +189,18 @@
   }
 
   .duck-waddle {
+    position: relative;
     animation: waddle 0.5s ease-in-out infinite;
     transform-origin: 50% 90%;
   }
 
+  .duck-drop {
+    animation: splash 1s var(--delay) ease-out infinite;
+  }
+
   .duck-walk[data-stopped],
-  .duck-walk[data-stopped] .duck-waddle {
+  .duck-walk[data-stopped] .duck-waddle,
+  .duck-walk[data-stopped] .duck-drop {
     animation-play-state: paused;
   }
 
@@ -203,7 +213,6 @@
   }
 }
 
-/* Balão de quadrinhos do pato: amarelo como ele, com texto escuro nos dois temas. */
 .duck-quack {
   position: absolute;
   bottom: 100%;
@@ -260,6 +269,39 @@
 
   to {
     transform: scale(1) rotate(-3deg);
+  }
+}
+
+.duck-drop {
+  position: absolute;
+  rotate: var(--rot);
+  fill: var(--primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes splash {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.4;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+    translate: var(--dx) var(--dy);
+    scale: 1;
+  }
+
+  65%,
+  100% {
+    opacity: 0;
+    translate: calc(var(--dx) * 1.15) calc(var(--dy) * 1.15);
+    scale: 0.6;
   }
 }
 
