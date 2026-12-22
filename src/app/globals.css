@@ -456,3 +456,23 @@
     outline-offset: 3px;
   }
 }
+[data-dressed] .duck-birthday-hat {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duck-hop {
+    animation: hop 0.5s ease-out;
+    transform-origin: 50% 100%;
+  }
+}
+
+@keyframes hop {
+  30% {
+    transform: translateY(-14px) scale(0.97, 1.04);
+  }
+
+  60% {
+    transform: translateY(0) scale(1.05, 0.94);
+  }
+}
