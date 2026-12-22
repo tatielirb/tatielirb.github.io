@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import { ContactDucks } from '@/components/ContactDucks'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Eyebrow } from '@/components/ui/section-header'
@@ -10,7 +11,8 @@ export function Contact() {
 
   return (
     <Section id="contact">
-      <Card className="build-zoom border-highlight px-8 py-14 text-center">
+      <Card className="build-zoom border-highlight relative px-8 py-14 text-center">
+        <ContactDucks />
         <Eyebrow>{t('eyebrow')}</Eyebrow>
         <h2 className="text-[44px]">{t('title')}</h2>
         <p className="text-muted-foreground mx-auto mt-4 mb-7 max-w-[480px] text-lg">{t('text')}</p>

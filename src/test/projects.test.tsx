@@ -24,6 +24,10 @@ describe('Projects', () => {
 
     expect(cards()).toBe(45)
     expect(screen.getByText(pt.projects.allShown)).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: pt.projects.showLess }))
+    expect(cards()).toBe(6)
+    expect(more()).not.toBeNull()
   })
 
   it('filtra por tecnologia e volta aos 6 primeiros', () => {

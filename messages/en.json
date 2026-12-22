@@ -134,7 +134,8 @@
         "solution": "A new system using the company’s Design System, with new and legacy flows rebuilt with an updated look and better performance.",
         "result": "Delivery of the platform with new features and the legacy ones."
       }
-    }
+    },
+    "showLess": "Show fewer projects"
   },
   "skills": {
     "eyebrow": "// 03 skills",
@@ -230,7 +231,13 @@
   "contact": {
     "eyebrow": "// 05 contact",
     "title": "Got a project in mind?",
-    "text": "Tell me your idea and let's get the code working."
+    "text": "Tell me your idea and let's get the code working.",
+    "chat": {
+      "line1": "Got a project?",
+      "line2": "Let's go!",
+      "line3": "Quack quack!",
+      "line4": "Let's talk!"
+    }
   },
   "footer": {
     "text": "© {year} Tatieli Ramos"

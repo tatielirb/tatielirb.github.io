@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { Duck } from '@/components/layout/Logo'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
 import { filterProjects, filters } from '@/content/projects'
@@ -50,21 +51,38 @@ export function Projects() {
         ))}
       </ul>
       <div className="mt-12 flex flex-col items-center gap-4">
+        <div className="bg-border relative mt-5 h-1 w-60 rounded">
+          <div
+            className="from-primary to-highlight h-full rounded bg-linear-to-r transition-[width] duration-500"
+            style={{ width: `${(shown / total) * 100}%` }}
+          />
+          <Duck
+            width={28}
+            height={28}
+            className="absolute bottom-0.5 -translate-x-1/2 -scale-x-100 transition-[left] duration-500"
+            style={{ left: `${(shown / total) * 100}%` }}
+          />
+        </div>
         <p className="text-muted-foreground font-mono text-sm" aria-live="polite">
           {t('counter', { shown, total })}
         </p>
-        <div className="bg-border h-1 w-60 overflow-hidden rounded">
-          <div
-            className="from-primary to-highlight h-full bg-linear-to-r transition-[width] duration-500"
-            style={{ width: `${(shown / total) * 100}%` }}
-          />
-        </div>
         {shown < total ? (
           <Button variant="outline" onClick={() => setCount(count + STEP)}>
             {t('loadMore')}
           </Button>
         ) : (
-          <p className="text-muted-foreground">{t('allShown')}</p>
+          <>
+            <p className="text-muted-foreground">{t('allShown')}</p>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setCount(STEP)
+                requestAnimationFrame(() => document.getElementById('projects')?.scrollIntoView())
+              }}
+            >
+              {t('showLess')}
+            </Button>
+          </>
         )}
       </div>
       <ProjectDialog project={selected} onClose={() => setSelected(null)} />
