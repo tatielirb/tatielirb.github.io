@@ -222,6 +222,18 @@
   }
 }
 
+.duck-birthday-hat {
+  display: none;
+}
+
+[data-birthday] [data-duck] {
+  overflow: visible;
+}
+
+[data-birthday] .duck-birthday-hat {
+  display: block;
+}
+
 .duck-quack {
   position: absolute;
   bottom: 100%;

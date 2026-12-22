@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { BirthdayMode } from '@/components/BirthdayMode'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { htmlLang, routing } from '@/i18n/routing'
 import { siteUrl } from '@/lib/site'
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body>
+        <BirthdayMode />
         <ThemeProvider>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
         </ThemeProvider>
