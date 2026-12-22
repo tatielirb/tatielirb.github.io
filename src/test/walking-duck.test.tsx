@@ -99,17 +99,20 @@ describe('WalkingDuck', () => {
     expect(duck.hasAttribute('data-stopped')).toBe(false)
   })
 
-  it('dia 22 de dezembro: dois patinhos andando em sentidos opostos', () => {
-    at(12, 22)
-    const { container } = render(<WalkingDuck />, { wrapper })
-    act(() => void vi.advanceTimersByTime(10_000))
+  it.each(Array.from({ length: 12 }, (_, index) => [index + 1, 22]))(
+    'dia 22 (mês %i): dois patinhos andando em sentidos opostos',
+    (month, day) => {
+      at(month, day)
+      const { container } = render(<WalkingDuck />, { wrapper })
+      act(() => void vi.advanceTimersByTime(10_000))
 
-    const ducks = [...container.querySelectorAll('.duck-walk')]
-    expect(ducks.map((duck) => duck.className.includes('duck-walk-ltr')).sort()).toEqual([false, true])
+      const ducks = [...container.querySelectorAll('.duck-walk')]
+      expect(ducks.map((duck) => duck.className.includes('duck-walk-ltr')).sort()).toEqual([false, true])
 
-    act(() => void vi.advanceTimersByTime(16_000))
-    expect(walking(container)).toBeNull()
-  })
+      act(() => void vi.advanceTimersByTime(16_000))
+      expect(walking(container)).toBeNull()
+    },
+  )
 
   it.each([
     [12, 23],

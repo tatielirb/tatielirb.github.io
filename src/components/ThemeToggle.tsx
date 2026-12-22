@@ -1,8 +1,8 @@
 'use client'
 
-import { Moon, Sun } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
+import { DuckIcon } from '@/components/DuckIcon'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -20,8 +20,17 @@ export function ThemeToggle() {
       onClick={() => setTheme(resolvedTheme === 'light' ? 'dark' : 'light')}
     >
       <span className="grid" aria-hidden>
-        <Moon size={17} className={cn(icon, 'light:-rotate-90 light:scale-0 light:opacity-0')} />
-        <Sun size={17} className={cn(icon, 'light:rotate-0 light:scale-100 light:opacity-100 rotate-90 scale-0 opacity-0')} />
+        <DuckIcon
+          sleeping
+          width={20}
+          height={20}
+          className={cn(icon, 'light:-rotate-90 light:scale-0 light:opacity-0')}
+        />
+        <DuckIcon
+          width={20}
+          height={20}
+          className={cn(icon, 'light:rotate-0 light:scale-100 light:opacity-100 rotate-90 scale-0 opacity-0')}
+        />
       </span>
     </Button>
   )

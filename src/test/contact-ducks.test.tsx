@@ -35,7 +35,7 @@ afterEach(() => {
 describe('ContactDucks', () => {
   it('mostra dois patinhos de cores diferentes', () => {
     const { container } = show()
-    const bodies = [...container.querySelectorAll('svg g')].map((group) => group.getAttribute('fill'))
+    const bodies = [...container.querySelectorAll('svg g[fill]')].map((group) => group.getAttribute('fill'))
 
     expect(bodies).toHaveLength(2)
     expect(new Set(bodies).size).toBe(2)
