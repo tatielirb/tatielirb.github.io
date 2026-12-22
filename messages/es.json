@@ -135,7 +135,8 @@
         "solution": "Un sistema nuevo, con el Design System de la empresa aplicado y flujos nuevos y antiguos recreados con un visual actualizado y más optimización.",
         "result": "Entrega de la plataforma con nuevas funcionalidades y las funcionalidades antiguas."
       }
-    }
+    },
+    "showLess": "Ver menos proyectos"
   },
   "skills": {
     "eyebrow": "// 03 skills",
@@ -231,7 +232,13 @@
   "contact": {
     "eyebrow": "// 05 contacto",
     "title": "¿Tienes un proyecto en mente?",
-    "text": "Cuéntame tu idea y hagamos funcionar el código."
+    "text": "Cuéntame tu idea y hagamos funcionar el código.",
+    "chat": {
+      "line1": "¿Tienes un proyecto?",
+      "line2": "¡Vamos!",
+      "line3": "¡Cuac cuac!",
+      "line4": "¡Hablemos!"
+    }
   },
   "footer": {
     "text": "© {year} Tatieli Ramos"
