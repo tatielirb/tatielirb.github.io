@@ -12,7 +12,12 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 )
 const walking = (container: HTMLElement) => container.querySelector('.duck-walk')
 
-beforeEach(() => vi.useFakeTimers())
+const at = (month: number, day: number) => vi.setSystemTime(new Date(2026, month - 1, day, 12))
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  at(6, 15)
+})
 afterEach(() => {
   cleanup()
   vi.useRealTimers()
@@ -92,5 +97,51 @@ describe('WalkingDuck', () => {
     act(() => void vi.advanceTimersByTime(2_600))
     expect(screen.queryByText(pt.common.quack)).toBeNull()
     expect(duck.hasAttribute('data-stopped')).toBe(false)
+  })
+
+  it('dia 22 de dezembro: dois patinhos andando em sentidos opostos', () => {
+    at(12, 22)
+    const { container } = render(<WalkingDuck />, { wrapper })
+    act(() => void vi.advanceTimersByTime(10_000))
+
+    const ducks = [...container.querySelectorAll('.duck-walk')]
+    expect(ducks.map((duck) => duck.className.includes('duck-walk-ltr')).sort()).toEqual([false, true])
+
+    act(() => void vi.advanceTimersByTime(16_000))
+    expect(walking(container)).toBeNull()
+  })
+
+  it.each([
+    [12, 23],
+    [12, 25],
+  ])('dia %i/%i: patinho de chapéu de Natal', (month, day) => {
+    at(month, day)
+    const { container } = render(<WalkingDuck />, { wrapper })
+    act(() => void vi.advanceTimersByTime(10_000))
+
+    expect(container.querySelectorAll('.duck-walk').length).toBe(1)
+    expect(container.querySelector('[data-hat="santa"]')).not.toBeNull()
+  })
+
+  it.each([
+    [12, 26],
+    [1, 1],
+  ])('dia %i/%i: patinho de chapéu de festa falando feliz ano novo', (month, day) => {
+    at(month, day)
+    const { container } = render(<WalkingDuck />, { wrapper })
+    act(() => void vi.advanceTimersByTime(10_000))
+
+    expect(container.querySelector('[data-hat="party"]')).not.toBeNull()
+    expect(container.querySelector('.duck-quack')?.textContent).toBe(pt.common.newYear)
+  })
+
+  it('a partir de 2 de janeiro volta ao patinho de sempre', () => {
+    at(1, 2)
+    const { container } = render(<WalkingDuck />, { wrapper })
+    act(() => void vi.advanceTimersByTime(10_000))
+
+    expect(container.querySelectorAll('.duck-walk').length).toBe(1)
+    expect(container.querySelector('[data-hat]')).toBeNull()
+    expect(container.querySelector('.duck-quack')).toBeNull()
   })
 })

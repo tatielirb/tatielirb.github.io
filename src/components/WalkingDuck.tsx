@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { PartyHat, SantaHat } from '@/components/DuckHats'
 import { Duck } from '@/components/layout/Logo'
 
 type Direction = 'ltr' | 'rtl'
@@ -53,56 +54,89 @@ const splashes = bursts.flatMap(({ x, y, side, delay }) =>
   }),
 )
 
+type Mode = 'default' | 'double' | 'christmas' | 'newyear'
+
+const modeOf = (date: Date): Mode => {
+  const month = date.getMonth() + 1
+  const day = date.getDate()
+  if (month === 12 && day === 22) return 'double'
+  if (month === 12 && day >= 23 && day <= 25) return 'christmas'
+  if ((month === 12 && day >= 26) || (month === 1 && day === 1)) return 'newyear'
+  return 'default'
+}
+
 const isTouch = (event: PointerEvent<HTMLElement>) => event.pointerType === 'touch' || event.pointerType === 'pen'
 
+type Walk = { mode: Mode; directions: Direction[] }
+
 export function WalkingDuck() {
-  const t = useTranslations('common')
-  const [direction, setDirection] = useState<Direction | null>(null)
+  const [walk, setWalk] = useState<Walk | null>(null)
   const [walks, setWalks] = useState(0)
-  const [stopped, setStopped] = useState(false)
-  const remaining = useRef(walkDuration)
-  const resume = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const finished = useRef(0)
 
   useEffect(() => {
-    if (direction) return
+    if (walk) return
 
     const [min, max] = walks ? nextWait : firstWait
     const timer = setTimeout(
       () => {
         const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
         if (reduced || document.hidden) return setWalks((count) => count + 1)
-        remaining.current = walkDuration
-        setDirection(Math.random() < 0.5 ? 'ltr' : 'rtl')
+        const mode = modeOf(new Date())
+        const first: Direction = Math.random() < 0.5 ? 'ltr' : 'rtl'
+        finished.current = 0
+        setWalk({ mode, directions: mode === 'double' ? [first, first === 'ltr' ? 'rtl' : 'ltr'] : [first] })
       },
       between(min, max),
     )
 
     return () => clearTimeout(timer)
-  }, [direction, walks])
+  }, [walk, walks])
+
+  if (!walk) return null
+
+  const onDone = () => {
+    finished.current += 1
+    if (finished.current < walk.directions.length) return
+    setWalk(null)
+    setWalks((count) => count + 1)
+  }
+
+  return walk.directions.map((direction) => (
+    <Walker key={`${walks}-${direction}`} direction={direction} mode={walk.mode} onDone={onDone} />
+  ))
+}
+
+function Walker({ direction, mode, onDone }: { direction: Direction; mode: Mode; onDone: () => void }) {
+  const t = useTranslations('common')
+  const [stopped, setStopped] = useState(false)
+  const remaining = useRef(walkDuration)
+  const resume = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const done = useRef(onDone)
 
   useEffect(() => {
-    if (!direction || stopped) return
+    done.current = onDone
+  })
+
+  useEffect(() => {
+    if (stopped) return
 
     const startedAt = Date.now()
-    const timer = setTimeout(() => {
-      setDirection(null)
-      setWalks((count) => count + 1)
-    }, remaining.current)
+    const timer = setTimeout(() => done.current(), remaining.current)
 
     return () => {
       clearTimeout(timer)
       remaining.current -= Date.now() - startedAt
     }
-  }, [direction, stopped])
+  }, [stopped])
 
   useEffect(() => () => clearTimeout(resume.current), [])
-
-  if (!direction) return null
 
   return (
     <div
       aria-hidden
       data-stopped={stopped || undefined}
+      data-mode={mode}
       className={`duck-walk duck-walk-${direction}`}
       style={{ '--walk-duration': `${walkDuration}ms` } as CSSProperties}
       onPointerEnter={(event) => !isTouch(event) && setStopped(true)}
@@ -114,7 +148,7 @@ export function WalkingDuck() {
         resume.current = setTimeout(() => setStopped(false), touchPause)
       }}
     >
-      {stopped && <span className="duck-quack">{t('quack')}</span>}
+      {(stopped || mode === 'newyear') && <span className="duck-quack">{stopped ? t('quack') : t('newYear')}</span>}
       <div className="duck-waddle">
         {splashes.map(({ shape, left, top, size, dx, dy, rot, delay }, i) => (
           <svg
@@ -137,8 +171,11 @@ export function WalkingDuck() {
             <path d={shapes[shape].path} />
           </svg>
         ))}
-        {/* O pato olha para a esquerda; ao andar para a direita ele vira. */}
-        <Duck width={56} height={56} className={direction === 'ltr' ? '-scale-x-100' : undefined} />
+        <div className={direction === 'ltr' ? 'relative size-14 -scale-x-100' : 'relative size-14'}>
+          <Duck width={56} height={56} className="block" />
+          {mode === 'christmas' && <SantaHat className="absolute top-[-15px] left-[4px] w-[34px] -rotate-6" />}
+          {mode === 'newyear' && <PartyHat className="absolute top-[-16px] left-[12px] w-5 -rotate-12" />}
+        </div>
       </div>
     </div>
   )
