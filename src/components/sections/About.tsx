@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import { DressUpDuck } from '@/components/DressUpDuck'
 import { Card } from '@/components/ui/card'
 import { SectionHeader } from '@/components/ui/section-header'
 import { Section } from './Section'
@@ -13,23 +14,30 @@ export function About() {
   return (
     <Section id="about">
       <SectionHeader eyebrow={t('eyebrow')} title={t('title')} />
-      <div className="flex flex-wrap gap-14">
-        <div className="reveal text-muted-foreground min-w-0 flex-[2_1_420px] space-y-4 text-[17px]">
-          <p>{t('intro')}</p>
-          <p>{t('front')}</p>
-          <p>{t('ai')}</p>
-          <p>{t('background')}</p>
+      <div className="grid items-start gap-14 lg:grid-cols-[1.15fr_1fr]">
+        <div className="min-w-0 space-y-10">
+          <div className="reveal text-muted-foreground space-y-4 text-[17px]">
+            <p>{t('intro')}</p>
+            <p>{t('front')}</p>
+            <p>{t('ai')}</p>
+            <p>{t('background')}</p>
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {experience.map((item) => (
+              <li key={item.label} className="reveal">
+                <Card interactive className="h-full">
+                  <p className={`font-heading text-3xl font-bold lg:max-[1099px]:text-2xl ${item.color}`}>
+                    {item.value}
+                  </p>
+                  <p className="text-muted-foreground mt-1 font-mono text-sm">{item.label}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="flex min-w-0 flex-[1_1_220px] flex-col gap-5">
-          {experience.map((item) => (
-            <li key={item.label} className="reveal">
-              <Card interactive>
-                <p className={`font-heading text-4xl font-bold ${item.color}`}>{item.value}</p>
-                <p className="text-muted-foreground mt-1 font-mono text-sm">{item.label}</p>
-              </Card>
-            </li>
-          ))}
-        </ul>
+        <Card className="reveal min-w-0">
+          <DressUpDuck />
+        </Card>
       </div>
     </Section>
   )
