@@ -58,6 +58,58 @@ const lens = (center: readonly [number, number], eye: readonly [number, number],
 }
 const stroke = (width: number) => width / lensScale
 
+const rad = (deg: number) => (deg * Math.PI) / 180
+const polar = (r: number, deg: number) => [25 + r * Math.cos(rad(deg)), 21 + r * Math.sin(rad(deg))] as const
+const rainbow = [
+  ['#ff4d4d', '#c92a2a'],
+  ['#ff922b', '#d9480f'],
+  ['#ffd43b', '#e8a500'],
+  ['#51cf66', '#2b8a3e'],
+  ['#4dabf7', '#1c6ed5'],
+  ['#9775fa', '#6741d9'],
+  ['#f783ac', '#c2255c'],
+] as const
+const mohawkSpikes = Array.from({ length: 11 }, (_, index) => {
+  const angle = -145 + index * 11.5
+  const length = 7 + 7 * Math.sin((Math.PI * index) / 10)
+  const points = [polar(14.6, angle - 5.5), polar(15 + length, angle + 8), polar(14.6, angle + 5.5)]
+  return `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z`
+})
+
+const fanPivot = [13, 58.6] as const
+const fanPoint = (radius: number, deg: number) =>
+  `${(fanPivot[0] + radius * Math.cos(rad(deg))).toFixed(1)} ${(fanPivot[1] + radius * Math.sin(rad(deg))).toFixed(1)}`
+const fanBlades = Array.from({ length: 7 }, (_, index) => {
+  const from = -160 + index * 20
+  return `M${fanPivot[0]} ${fanPivot[1]}L${fanPoint(19, from)}A19 19 0 0 1 ${fanPoint(19, from + 20)}Z`
+})
+
+const bezier = (
+  t: number,
+  a: readonly [number, number],
+  b: readonly [number, number],
+  c: readonly [number, number],
+) => {
+  const u = 1 - t
+  const x = u * u * a[0] + 2 * u * t * b[0] + t * t * c[0]
+  const y = u * u * a[1] + 2 * u * t * b[1] + t * t * c[1]
+  const dx = 2 * u * (b[0] - a[0]) + 2 * t * (c[0] - b[0])
+  const dy = 2 * u * (b[1] - a[1]) + 2 * t * (c[1] - b[1])
+  return { x, y, angle: (Math.atan2(dy, dx) * 180) / Math.PI }
+}
+const chainCurve = [
+  [12, 35],
+  [25, 50],
+  [39, 34],
+] as const
+const chainLinks = Array.from({ length: 10 }, (_, index) => bezier(0.05 + (index * 0.9) / 9, ...chainCurve))
+const collarCurve = [
+  [11, 37],
+  [25, 49],
+  [40, 36],
+] as const
+const collarSpikes = Array.from({ length: 9 }, (_, index) => bezier(0.1 + (index * 0.8) / 8, ...collarCurve))
+
 export const accessories: Accessory[] = [
   {
     id: 'umbrella',
@@ -407,6 +459,103 @@ export const accessories: Accessory[] = [
     ),
   },
   {
+    id: 'neckerchief',
+    slot: 'neck',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M38 33.4L45 31.4M38 34.6L45.6 36" fill="none" stroke="#c92a2a" strokeWidth="2" />
+        <path
+          d="M9.6 33.2Q25 40 40.4 32.2L26.2 53Q25 54.2 23.8 53Z"
+          fill="#d62828"
+          stroke="#9c1c1c"
+          strokeWidth="1.2"
+        />
+        <path d="M11.2 34.2Q25 41 39 33.4" fill="none" stroke="#f1e4c3" strokeWidth="0.9" strokeDasharray="1.6 1.4" />
+        <g fill="#f1e4c3" opacity="0.92" stroke="none">
+          <path d="M16 38.6Q18.2 37.4 18.8 39.6Q19 41.6 17.2 41.6Q15.4 41.2 16 38.6Z" />
+          <path d="M30.4 39.8Q32.6 38.6 33.2 40.8Q33.4 42.8 31.6 42.8Q29.8 42.4 30.4 39.8Z" />
+          <path d="M23 43.6Q25.2 42.4 25.8 44.6Q26 46.6 24.2 46.6Q22.4 46.2 23 43.6Z" />
+          <circle cx="21" cy="38.6" r="0.7" />
+          <circle cx="27.6" cy="38.2" r="0.7" />
+          <circle cx="29" cy="45.4" r="0.7" />
+          <circle cx="20" cy="46" r="0.7" />
+          <circle cx="25" cy="50" r="0.7" />
+        </g>
+        <circle cx="38.6" cy="34" r="2" fill="#d62828" stroke="#9c1c1c" strokeWidth="1" />
+      </g>
+    ),
+  },
+  {
+    id: 'goldchain',
+    slot: 'neck',
+    art: (
+      <g>
+        {chainLinks.map(({ x, y, angle }, index) => (
+          <ellipse
+            key={index}
+            cx={x}
+            cy={y}
+            rx={index % 2 ? 1.4 : 2.7}
+            ry={index % 2 ? 2.7 : 1.4}
+            transform={`rotate(${angle} ${x} ${y})`}
+            fill="none"
+            stroke="#a86f00"
+            strokeWidth="2.3"
+          />
+        ))}
+        {chainLinks.map(({ x, y, angle }, index) => (
+          <ellipse
+            key={index}
+            cx={x}
+            cy={y}
+            rx={index % 2 ? 1.4 : 2.7}
+            ry={index % 2 ? 2.7 : 1.4}
+            transform={`rotate(${angle} ${x} ${y})`}
+            fill="none"
+            stroke="#ffd43b"
+            strokeWidth="1"
+          />
+        ))}
+        <circle cx="25" cy="47.2" r="3.6" fill="#ffd43b" stroke="#b8860b" strokeWidth="1.1" />
+        <circle cx="25" cy="47.2" r="2.1" fill="none" stroke="#e8a500" strokeWidth="0.7" />
+        <path d="M23.4 45.6Q24.4 44.8 25.6 44.9" fill="none" stroke="#fff3bf" strokeWidth="0.8" strokeLinecap="round" />
+      </g>
+    ),
+  },
+  {
+    id: 'punk',
+    slot: 'neck',
+    art: (
+      <g transform="translate(0 -3)" strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M10.6 35.4Q25 47.6 40.2 34.4L40.8 39.2Q25 51.6 10.4 40.2Z"
+          fill="#1b1530"
+          stroke="#4a4266"
+          strokeWidth="1"
+        />
+        {collarSpikes.map(({ x, y, angle }, index) => (
+          <path
+            key={index}
+            d="M-1.3 0L0 3.8L1.3 0Z"
+            transform={`translate(${x} ${y}) rotate(${angle})`}
+            fill="#ced4da"
+            stroke="#868e96"
+            strokeWidth="0.6"
+          />
+        ))}
+        <circle cx="25" cy="48.6" r="0.9" fill="none" stroke="#ced4da" strokeWidth="0.8" />
+        <path d="M25 49.4V50.6" stroke="#ced4da" strokeWidth="0.8" />
+        <g transform="translate(25 55)">
+          <path d="M-3.2 3.2L3.2 -2M3.2 3.2L-3.2 -2" stroke="#fff" strokeWidth="1.6" />
+          <circle cx="0" cy="-0.6" r="3.3" fill="#fff" stroke="#adb5bd" strokeWidth="0.6" />
+          <rect x="-1.9" y="1" width="3.8" height="2.4" rx="0.8" fill="#fff" />
+          <circle cx="-1.2" cy="-0.8" r="0.9" fill="#1b1530" />
+          <circle cx="1.2" cy="-0.8" r="0.9" fill="#1b1530" />
+        </g>
+      </g>
+    ),
+  },
+  {
     id: 'badge',
     slot: 'neck',
     art: (
@@ -658,6 +807,337 @@ export const accessories: Accessory[] = [
         <circle cx="22" cy="17" r="3.4" fill="#1B1530" />
         <circle cx="21" cy="15.8" r="1.2" fill="#fff" />
         <path d="M31 10C34 12 36 15 36 18" fill="none" stroke="#ede9fe" strokeWidth="2.8" strokeLinecap="round" />
+      </g>
+    ),
+  },
+  {
+    id: 'pirate',
+    slot: 'head',
+    art: (
+      <g transform="translate(0 1) rotate(-5 25 8)" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M10 5Q25 9.4 40 5L39.2 10.4Q25 15 10.8 10.4Z" fill="#d62828" stroke="#a51d1d" strokeWidth="1" />
+        <path
+          d="M3 9.4Q1.6 0 10 -4.6Q18 -1.4 25 -1.4Q32 -1.4 40 -4.6Q48.4 0 47 9.4Q36 4.8 25 5.8Q14 4.8 3 9.4Z"
+          fill="#4a2c1a"
+          stroke="#c8a46a"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M12.4 5.4Q10.2 -9.6 25 -10.2Q39.8 -9.6 37.6 5.4Q25 3.4 12.4 5.4Z"
+          fill="#5a3721"
+          stroke="#c8a46a"
+          strokeWidth="1.2"
+        />
+        <path d="M14 3.4Q25 1.6 36 3.4" fill="none" stroke="#2e1a0f" strokeWidth="0.9" />
+        <path d="M20 2L30 -6M30 2L20 -6" stroke="#f1e4c3" strokeWidth="1.5" />
+        <circle cx="25" cy="-4.6" r="3.8" fill="#f1e4c3" stroke="#c8a46a" strokeWidth="0.6" />
+        <rect x="22.8" y="-2.2" width="4.4" height="2.4" rx="0.8" fill="#f1e4c3" />
+        <circle cx="23.4" cy="-5" r="1" fill="#2e1a0f" />
+        <circle cx="26.6" cy="-5" r="1" fill="#2e1a0f" />
+        <path d="M25 -3.6L24.5 -2.4H25.5Z" fill="#2e1a0f" stroke="none" />
+      </g>
+    ),
+  },
+  {
+    id: 'sailor',
+    slot: 'head',
+    art: (
+      <g transform="translate(0 -1) rotate(-8 25 8)" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M13.4 6.4Q12.6 -5 25 -5.4Q37.4 -5 36.6 6.4Z" fill="#fff" stroke="#adb5bd" strokeWidth="1" />
+        <path d="M17 -1.6Q19.6 -3.4 23.4 -3.4" fill="none" stroke="#e9ecef" strokeWidth="1.2" />
+        <g fill="none" stroke="#1c6ed5" strokeWidth="0.9">
+          <circle cx="25" cy="-3.2" r="1.1" />
+          <path d="M25 -2.1V3.4M22.8 -0.4H27.2M21.2 1Q21.8 4.2 25 4Q28.2 4.2 28.8 1M21.2 1L20.2 2.2M28.8 1L29.8 2.2" />
+        </g>
+        <path d="M7.6 7.6Q25 2.6 42.4 7.6L40.8 13Q25 8.6 9.2 13Z" fill="#fff" stroke="#adb5bd" strokeWidth="1" />
+        <path d="M7.9 7.6Q25 2.8 42.1 7.6" fill="none" stroke="#1c6ed5" strokeWidth="1.8" />
+        <path d="M9.1 12.9Q25 8.6 40.9 12.9" fill="none" stroke="#1c6ed5" strokeWidth="1.8" />
+      </g>
+    ),
+  },
+  {
+    id: 'santa',
+    slot: 'head',
+    art: (
+      <g transform="rotate(-6 25 8)" strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M12.5 8.5Q12 -5 24 -8Q35 -9.5 44 -1.5Q38.5 -3 35.5 2.6L37.5 8.5Q25 5.4 12.5 8.5Z"
+          fill="#e5383b"
+          stroke="#a4161a"
+          strokeWidth="1.1"
+        />
+        <path d="M17 1Q19 -4 25 -5.6" fill="none" stroke="#ff8a8c" strokeWidth="1.3" />
+        <circle cx="44.6" cy="-1.2" r="3.2" fill="#fff" stroke="#ced4da" strokeWidth="0.9" />
+        <path
+          d="M9.6 8.4Q25 3.8 40.4 8.4Q41.6 12 38.6 12.2Q25 8.6 11.4 12.2Q8.4 12 9.6 8.4Z"
+          fill="#fff"
+          stroke="#ced4da"
+          strokeWidth="1"
+        />
+      </g>
+    ),
+  },
+  {
+    id: 'devil',
+    slot: 'head',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M12.4 10Q9.8 1.4 14.4 -4Q15.4 2.8 20.4 5.8Z" fill="#2a2433" stroke="#17121f" strokeWidth="1" />
+        <path d="M30.4 5.2Q29.4 -1.4 33.6 -6Q36.8 0 37.8 9.6Z" fill="#2a2433" stroke="#17121f" strokeWidth="1" />
+        <path
+          d="M12.8 6.6Q12.2 2 14 -1.4M31.4 2.4Q31.8 -1.2 33.2 -3.4"
+          fill="none"
+          stroke="#6e6685"
+          strokeWidth="0.9"
+        />
+      </g>
+    ),
+  },
+  {
+    id: 'angel',
+    slot: 'head',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <ellipse cx="25" cy="-2" rx="11.4" ry="3.6" fill="none" stroke="#e8a500" strokeWidth="3.4" />
+        <ellipse cx="25" cy="-2" rx="11.4" ry="3.6" fill="none" stroke="#ffd43b" strokeWidth="2" />
+        <path d="M17 -3.8Q20 -5.4 24 -5.6" fill="none" stroke="#fff3bf" strokeWidth="0.9" />
+      </g>
+    ),
+  },
+  {
+    id: 'unicorn',
+    slot: 'head',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M12.6 9Q11.6 1.6 16 -0.6Q19.4 3 19.4 7.4Z" fill="#fff" stroke="#ced4da" strokeWidth="1" />
+        <path d="M14.4 7Q14 3.4 16.2 2Q17.4 4 17.4 6.4Z" fill="#ffb3d9" />
+        <path d="M37.4 9Q38.4 1.6 34 -0.6Q30.6 3 30.6 7.4Z" fill="#fff" stroke="#ced4da" strokeWidth="1" />
+        <path d="M35.6 7Q36 3.4 33.8 2Q32.6 4 32.6 6.4Z" fill="#ffb3d9" />
+        <g transform="rotate(-8 25 7)">
+          <path d="M20.2 7.8L25 -10.4L29.8 7.8Q25 10.2 20.2 7.8Z" fill="#fff3bf" stroke="#e8a500" strokeWidth="1.1" />
+          <path
+            d="M21.2 3.4L28.8 1.4M22.2 -0.6L27.8 -2.4M23.2 -4.6L26.8 -5.8"
+            fill="none"
+            stroke="#ff8fc7"
+            strokeWidth="1.3"
+          />
+          <path d="M23 6.2Q23.6 -0.4 24.4 -6" fill="none" stroke="#fff" strokeWidth="0.9" opacity="0.8" />
+        </g>
+        <path
+          d="M34 -8L34.9 -5.8L37.1 -4.9L34.9 -4L34 -1.8L33.1 -4L30.9 -4.9L33.1 -5.8Z"
+          fill="#ffd43b"
+          stroke="none"
+        />
+      </g>
+    ),
+  },
+  {
+    id: 'mohawk',
+    slot: 'head',
+    art: (
+      <g strokeLinejoin="round">
+        {mohawkSpikes.map((d, index) => (
+          <path
+            key={d}
+            d={d}
+            fill={rainbow[index % rainbow.length][0]}
+            stroke={rainbow[index % rainbow.length][1]}
+            strokeWidth="1"
+          />
+        ))}
+      </g>
+    ),
+  },
+  {
+    id: 'bunny',
+    slot: 'head',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <g transform="rotate(-14 17 8)">
+          <ellipse cx="17" cy="-3" rx="4.4" ry="11.5" fill="#fff" stroke="#adb5bd" strokeWidth="1.1" />
+          <ellipse cx="17" cy="-2" rx="2.2" ry="8" fill="#ffb3cc" />
+        </g>
+        <g transform="rotate(14 33 8)">
+          <ellipse cx="33" cy="-3" rx="4.4" ry="11.5" fill="#fff" stroke="#adb5bd" strokeWidth="1.1" />
+          <ellipse cx="33" cy="-2" rx="2.2" ry="8" fill="#ffb3cc" />
+        </g>
+        <path d="M12.5 10Q25 3.5 37.5 10" fill="none" stroke="#ff80ab" strokeWidth="2.6" />
+      </g>
+    ),
+  },
+  {
+    id: 'orange',
+    slot: 'head',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <circle cx="25" cy="0.5" r="8" fill="#ff9f1c" stroke="#e8590c" strokeWidth="1.2" />
+        <path d="M19.4 -3.4Q21 -5.6 23.4 -6" fill="none" stroke="#ffd8a8" strokeWidth="1.4" />
+        <g fill="#e8590c" opacity="0.55">
+          <circle cx="28.5" cy="-2" r="0.55" />
+          <circle cx="30.6" cy="2.4" r="0.55" />
+          <circle cx="26" cy="4.6" r="0.55" />
+          <circle cx="21.4" cy="3" r="0.55" />
+        </g>
+        <path d="M25 -7.5V-9.4" stroke="#6b4a1f" strokeWidth="1.2" />
+        <path d="M25.6 -8.4Q30 -13 34 -9.4Q30 -6 25.6 -8.4Z" fill="#51cf66" stroke="#2b8a3e" strokeWidth="1" />
+      </g>
+    ),
+  },
+  {
+    id: 'eyepatch',
+    slot: 'face',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M23 14.4Q17 9 10.4 9.2M31 14.4Q36 11 41 12" fill="none" stroke="#495057" strokeWidth="1.5" />
+        <ellipse cx="27" cy="17.3" rx="5" ry="4.5" fill="#2b2548" stroke="#8a83b5" strokeWidth="1" />
+        <path d="M23.6 15.8Q26 14 28.8 14.4" fill="none" stroke="#8a83b5" strokeWidth="0.8" />
+      </g>
+    ),
+  },
+  {
+    id: 'mustache',
+    slot: 'face',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M2.4 23.6Q3 28.4 8 28.2Q10.6 28 11.8 26.2Q13 28 15.6 28.2Q20.6 28.4 21.2 23.6Q18.4 26 14.6 25Q12.6 24.4 11.8 23.6Q11 24.4 9 25Q5.2 26 2.4 23.6Z"
+          fill="#6b4226"
+          stroke="#3b2312"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M6 26.4Q8.4 26.6 10 25.6M17.6 26.4Q15.2 26.6 13.6 25.6"
+          fill="none"
+          stroke="#9c6b3f"
+          strokeWidth="0.6"
+        />
+      </g>
+    ),
+  },
+  {
+    id: 'beard',
+    slot: 'face',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M7.5 31.6Q5.4 43 17 48.4Q30 43.4 28.8 25.6Q25.4 33 17 33.4Q11 33.6 7.5 31.6Z"
+          fill="#4a2c1a"
+          stroke="#2e1a0f"
+          strokeWidth="1"
+        />
+        <path d="M12 38Q16.6 42 23 37.6M15 44Q18.6 46.4 22.4 43" fill="none" stroke="#6b4226" strokeWidth="0.9" />
+      </g>
+    ),
+  },
+  {
+    id: 'laptop',
+    slot: 'extra',
+    art: (
+      <g transform="translate(-4 43) rotate(-6 10 8)" strokeLinejoin="round" strokeLinecap="round">
+        <rect x="0" y="0" width="20" height="13.4" rx="1.6" fill="#ced4da" stroke="#868e96" strokeWidth="1" />
+        <rect x="1.5" y="1.5" width="17" height="10.2" rx="0.8" fill="#1f2a44" />
+        <path
+          d="M7.6 4.2L5.6 6.6L7.6 9M12.4 4.2L14.4 6.6L12.4 9M10.8 3.8L9.2 9.4"
+          fill="none"
+          stroke="#38d9a9"
+          strokeWidth="1"
+        />
+        <path d="M-2 13.4H22L20.6 16.4Q10 17.2 -0.6 16.4Z" fill="#adb5bd" stroke="#868e96" strokeWidth="1" />
+        <path d="M8 14.2H12" stroke="#868e96" strokeWidth="0.9" />
+      </g>
+    ),
+  },
+  {
+    id: 'skate',
+    slot: 'extra',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M15.6 61.8H20.4V63.4H15.6ZM42.6 61.8H47.4V63.4H42.6Z"
+          fill="#868e96"
+          stroke="#495057"
+          strokeWidth="0.8"
+        />
+        <path
+          d="M3.8 57.4Q4.4 59.8 7.6 60.4H54.4Q57.6 59.8 58.2 57.4Q59.6 61.6 55.4 62.6H6.6Q2.4 61.6 3.8 57.4Z"
+          fill="#20c997"
+          stroke="#0b7a5c"
+          strokeWidth="1.1"
+        />
+        <path d="M9 60.8H53" stroke="#fff" strokeOpacity="0.55" strokeWidth="0.9" />
+        <g fill="#fff" stroke="#868e96" strokeWidth="1">
+          <circle cx="18" cy="64.4" r="2.2" />
+          <circle cx="45" cy="64.4" r="2.2" />
+        </g>
+        <g fill="#ff6b6b">
+          <circle cx="18" cy="64.4" r="0.8" />
+          <circle cx="45" cy="64.4" r="0.8" />
+        </g>
+      </g>
+    ),
+  },
+  {
+    id: 'fan',
+    slot: 'extra',
+    art: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M13 58.6V63.4" stroke="#e8a500" strokeWidth="1.6" />
+        <circle cx="13" cy="63.8" r="1.2" fill="#ff6b9a" />
+        {fanBlades.map((d, index) => (
+          <path key={d} d={d} fill={index % 2 ? '#ffc2d9' : '#ff8fb8'} stroke="#c2255c" strokeWidth="0.8" />
+        ))}
+        <path
+          d={`M${fanPoint(19, -160)}A19 19 0 0 1 ${fanPoint(19, -20)}`}
+          fill="none"
+          stroke="#e8a500"
+          strokeWidth="1.6"
+        />
+        <circle cx="13" cy="58.6" r="1.5" fill="#ffd43b" stroke="#b8860b" strokeWidth="0.8" />
+      </g>
+    ),
+  },
+  {
+    id: 'camera',
+    slot: 'extra',
+    art: (
+      <g transform="translate(-3 43) rotate(-8 9 6)" strokeLinejoin="round" strokeLinecap="round">
+        <rect x="5" y="-1.4" width="6" height="3" rx="1" fill="#868e96" stroke="#495057" strokeWidth="0.8" />
+        <rect x="0" y="1" width="19" height="12.5" rx="2.2" fill="#343a40" stroke="#212529" strokeWidth="1" />
+        <rect x="0.5" y="1.5" width="18" height="4" rx="1.6" fill="#ced4da" stroke="#868e96" strokeWidth="0.8" />
+        <circle cx="9.5" cy="9" r="4.2" fill="#495057" stroke="#212529" strokeWidth="0.9" />
+        <circle cx="9.5" cy="9" r="2.5" fill="#4dabf7" stroke="#1c4e9a" strokeWidth="0.7" />
+        <path d="M8.3 8Q9 7.2 10 7.4" fill="none" stroke="#fff" strokeWidth="0.8" />
+        <rect x="14.2" y="2.6" width="3" height="1.6" rx="0.6" fill="#ffd43b" stroke="#d99a00" strokeWidth="0.5" />
+      </g>
+    ),
+  },
+  {
+    id: 'capybara',
+    slot: 'extra',
+    art: (
+      <g transform="translate(-5 37)" strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M5.4 12Q0.6 14 0.7 20Q0.9 24.6 5.2 24.8H14Q14.6 17.4 12.4 13Z"
+          fill="#c98a52"
+          stroke="#7a4a22"
+          strokeWidth="0.9"
+        />
+        <ellipse cx="12.4" cy="19" rx="1.8" ry="3.4" fill="#e3b07c" />
+        <path d="M5 17.6Q9.4 17 9.2 22Q8.8 24.2 5 24.4" fill="none" stroke="#7a4a22" strokeWidth="0.7" />
+        <ellipse cx="11" cy="24.6" rx="2.6" ry="1" fill="#a8683a" stroke="#7a4a22" strokeWidth="0.7" />
+        <circle cx="6.2" cy="5.8" r="1.9" fill="#c98a52" stroke="#7a4a22" strokeWidth="0.8" />
+        <circle cx="6.3" cy="5.9" r="0.8" fill="#e8a9a0" />
+        <ellipse cx="11.4" cy="9.6" rx="8" ry="5.8" fill="#c98a52" stroke="#7a4a22" strokeWidth="0.9" />
+        <path d="M16 6.6Q19.4 7.6 19.2 10.6Q19 13.4 16 13.6Q15.2 10 16 6.6Z" fill="#a8683a" />
+        <ellipse cx="18.5" cy="9.3" rx="0.9" ry="0.7" fill="#3b2a1a" />
+        <circle cx="12.4" cy="8.6" r="1.3" fill="#1b1530" />
+        <circle cx="12" cy="8.1" r="0.5" fill="#fff" />
+        <ellipse cx="13.6" cy="11.4" rx="1.5" ry="0.9" fill="#ff8fab" opacity="0.6" />
+        <path d="M16.2 12Q17.4 12.7 18.4 11.8" fill="none" stroke="#5c3a17" strokeWidth="0.5" />
+        <circle cx="10.6" cy="2.4" r="2.8" fill="#ff9f1c" stroke="#e8590c" strokeWidth="0.8" />
+        <path d="M9.4 1.4Q10 0.6 10.8 0.6" fill="none" stroke="#ffd8a8" strokeWidth="0.6" />
+        <path d="M10.6 -0.4V-1.2" stroke="#6b4a1f" strokeWidth="0.6" />
+        <path d="M10.8 -1Q12.4 -2.2 13.4 -1.2Q12.2 0 10.8 -1Z" fill="#51cf66" stroke="#2b8a3e" strokeWidth="0.5" />
       </g>
     ),
   },
