@@ -12,8 +12,8 @@ const sorted = (list: string[]) => [...list].sort()
 
 describe('conteúdo', () => {
   it('tem os 45 projetos, sem id repetido', () => {
-    expect(projects).toHaveLength(45)
-    expect(new Set(projects.map((p) => p.id)).size).toBe(45)
+    expect(projects).toHaveLength(46)
+    expect(new Set(projects.map((p) => p.id)).size).toBe(46)
   })
 
   it('tem a imagem de todos os projetos', () => {

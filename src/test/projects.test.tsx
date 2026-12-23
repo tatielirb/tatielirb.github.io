@@ -7,7 +7,7 @@ import { Projects } from '@/components/sections/Projects'
 afterEach(cleanup)
 
 describe('Projects', () => {
-  it('mostra 6 por vez até os 45', () => {
+  it('mostra 6 por vez até os 46', () => {
     render(
       <NextIntlClientProvider locale="pt" messages={pt}>
         <Projects />
@@ -22,7 +22,7 @@ describe('Projects', () => {
 
     while (more()) fireEvent.click(more()!)
 
-    expect(cards()).toBe(45)
+    expect(cards()).toBe(46)
     expect(screen.getByText(pt.projects.allShown)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: pt.projects.showLess }))
@@ -77,5 +77,32 @@ describe('Projects', () => {
 
     expect(screen.queryByRole('button', { name: 'Sharelink' })).toBeNull()
     expect(screen.getAllByText(`${pt.projects.modal.open} →`).length).toBe(5)
+  })
+
+  it('o projeto do patinho tem um link para o site', () => {
+    render(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <Projects />
+      </NextIntlClientProvider>,
+    )
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Rubber Duck Dress-Up' })[0])
+    const link = screen.getByRole('link', { name: new RegExp(pt.projects.modal.visit) })
+
+    expect(link.getAttribute('href')).toBe('https://www.tatielirb.com.br/rubber-duck-dress-up')
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(link.getAttribute('rel')).toContain('noopener')
+  })
+
+  it('projetos sem link não mostram o botão', () => {
+    render(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <Projects />
+      </NextIntlClientProvider>,
+    )
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Tatieli Ramos' })[0])
+
+    expect(screen.queryByRole('link', { name: new RegExp(pt.projects.modal.visit) })).toBeNull()
   })
 })

@@ -58,6 +58,14 @@ export function ProjectDialog({ project, onClose }: { project: Project | null; o
               </dd>
             </div>
           </dl>
+          {project.href && (
+            <Button asChild className="mt-6">
+              {/* Link comum, não o do next-intl: o endereço é outro projeto, sem prefixo de idioma. */}
+              <a href={project.href} target="_blank" rel="noopener noreferrer">
+                {t('modal.visit')} →
+              </a>
+            </Button>
+          )}
         </DialogContent>
       )}
     </Dialog>
