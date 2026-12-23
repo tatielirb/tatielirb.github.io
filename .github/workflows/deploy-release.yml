@@ -1,0 +1,25 @@
+name: Deploy release
+
+# Production on Vercel is published from the `release` branch (set as the
+# Production Branch in the Vercel project). This workflow points that branch
+# at the commit of each version tag, so only tagged versions go to production.
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-release:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Point the release branch at this tag
+        run: git push --force origin "${GITHUB_SHA}:refs/heads/release"
