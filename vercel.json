@@ -1,4 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "rewrites": [
+    {
+      "source": "/rubber-duck-dress-up",
+      "destination": "https://rubber-duck-dress-up.vercel.app/"
+    },
+    {
+      "source": "/rubber-duck-dress-up/:path*",
+      "destination": "https://rubber-duck-dress-up.vercel.app/:path*"
+    }
+  ]
 }
