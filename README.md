@@ -55,3 +55,12 @@ src/test/            tests
 - **Copy:** edit the three files in `messages/`. Tests fail if any language is missing a key.
 - **New project:** add the image to `public/projects/`, the item to `src/content/projects.ts`, and its subtitle, under the same `id`, to `projects.items` in all three languages. Update the project total in the tests.
 - **Colors and fonts:** the tokens for both themes live in `src/app/globals.css`.
+
+## Publishing to production
+
+Production on Vercel is deployed from the `release` branch (the Production Branch in the Vercel project), not from `main`.
+
+- Pull requests and merges into `main` only create preview deployments.
+- To publish, create a version tag from an up-to-date `main`, for example `git tag -a v1.1.0 -m "v1.1.0"` and `git push origin v1.1.0`.
+- The tag runs two workflows: `release.yml` creates the GitHub release with the changelog, and `deploy-release.yml` moves the `release` branch to the tagged commit, which makes Vercel deploy it to production.
+- Never open pull requests into `release` or commit to it. To roll back, point `release` at an older tag.
