@@ -6,9 +6,18 @@ export type Project = {
   company: string
   image: string
   tags: string[]
+  href?: string
 }
 
 export const projects: Project[] = [
+  {
+    id: 'rubber-duck-dress-up',
+    title: 'Rubber Duck Dress-Up',
+    company: 'Tatieli',
+    image: '/projects/rubber-duck-dress-up.jpg',
+    tags: ['React', 'TypeScript', 'Vite', 'UX'],
+    href: 'https://www.tatielirb.com.br/rubber-duck-dress-up',
+  },
   {
     id: 'portfolio-2026',
     title: 'Tatieli Ramos',

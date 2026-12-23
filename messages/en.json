@@ -40,6 +40,7 @@
     "loadMore": "Load more projects",
     "allShown": "All projects are on screen.",
     "items": {
+      "rubber-duck-dress-up": "Dress up the rubber duck",
       "portfolio-2026": "New portfolio",
       "csp-omie": "Internal System",
       "ds-omie": "Internal System",
@@ -97,9 +98,17 @@
       "challenge": "Challenge",
       "solution": "Solution",
       "result": "Result",
-      "stack": "Tech"
+      "stack": "Tech",
+      "visit": "Visit the project"
     },
     "details": {
+      "rubber-duck-dress-up": {
+        "context": "Project started from the dress-up duck feature of my portfolio, to style the rubber duck with more than 50 accessories. It got its own repository, three languages (PT, EN and ES), light and dark themes with the same color tokens as the portfolio and an independent deployment.",
+        "role": "Product, design and development from start to finish: SVG illustration of the accessories, interface design, front-end architecture, copy in three languages, automated tests, release pipeline and publishing.",
+        "challenge": "Keeping more than 50 accessories drawn in code readable on any duck color and in both themes, including the black duck. The project also had to live on my domain, under a subpath, without becoming a monorepo or losing its independent deployment.",
+        "solution": "Architecture: React 19 with TypeScript and Vite, Tailwind v4 with color tokens, react-i18next and Radix UI for the interactive components. Accessories are data (id, category and SVG), so adding an item does not touch the interface. Each category (head, face, neck and extras) takes one item at a time, and the look is saved in the browser. UX: image or text view, each item cropped to its own outline (getBBox), a seven-color picker, a Surprise me button and short animations. The black duck uses graphite with a light rim and a white outline on accessories, so no item disappears. Deployment: Vite base path and a Vercel rewrite in the portfolio, with production published from version tags.",
+        "result": "Accessibility: tabs with tablist, tab and tabpanel roles; toggle buttons with aria-pressed; image items with an accessible name (aria-label and title); decorative SVGs hidden from screen readers; full keyboard navigation with visible focus; correct lang attribute in each language; animations only for people who did not ask for reduced motion. 27 automated tests with Vitest and a project live at /rubber-duck-dress-up, deployed independently from the portfolio."
+      },
       "portfolio-2026": {
         "context": "A full redesign of my portfolio to present my work in a clearer, faster and more accessible way.",
         "role": "Design and development from start to finish: Figma prototype, components, copy and release.",

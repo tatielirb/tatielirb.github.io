@@ -40,6 +40,7 @@
     "loadMore": "Cargar más proyectos",
     "allShown": "Todos los proyectos están en pantalla.",
     "items": {
+      "rubber-duck-dress-up": "Viste al patito de goma",
       "portfolio-2026": "Nuevo portafolio",
       "csp-omie": "Sistema interno",
       "ds-omie": "Sistema interno",
@@ -97,9 +98,17 @@
       "challenge": "Desafío",
       "solution": "Solución",
       "result": "Resultado",
-      "stack": "Tecnologías"
+      "stack": "Tecnologías",
+      "visit": "Ver el proyecto"
     },
     "details": {
+      "rubber-duck-dress-up": {
+        "context": "Proyecto iniciado a partir de la función del patito vestible de mi portafolio, para armar el look del patito con más de 50 accesorios. Ganó repositorio propio, tres idiomas (PT, EN y ES), tema claro y oscuro con los mismos tokens de color del portafolio y despliegue independiente.",
+        "role": "Producto, diseño y desarrollo de principio a fin: ilustración de los accesorios en SVG, diseño de la interfaz, arquitectura del front-end, textos en tres idiomas, pruebas automatizadas, pipeline de release y publicación.",
+        "challenge": "Lograr que más de 50 accesorios dibujados en código sigan siendo legibles en cualquier color de patito y en los dos temas, incluido el patito negro. Además, el proyecto debía vivir en mi dominio, en una subruta, sin convertirse en un monorepo ni perder el despliegue independiente.",
+        "solution": "Arquitectura: React 19 con TypeScript y Vite, Tailwind v4 con tokens de color, react-i18next y Radix UI para los componentes interactivos. Los accesorios son datos (id, categoría y SVG), así que agregar un ítem no toca la interfaz. Cada categoría (cabeza, rostro, cuello y extras) admite un ítem a la vez, y el look se guarda en el navegador. UX: vista por imágenes o por texto, cada ítem recortado por su propio contorno (getBBox), selector de siete colores, botón Sorpréndeme y animaciones cortas. El patito negro usa grafito con borde claro y un trazo blanco en los accesorios, para que ningún ítem desaparezca. Despliegue: base path de Vite y rewrite de Vercel en el portafolio, con producción publicada desde tags de versión.",
+        "result": "Accesibilidad: pestañas con roles tablist, tab y tabpanel; botones de alternancia con aria-pressed; ítems por imagen con nombre accesible (aria-label y title); SVG decorativos ocultos para lectores de pantalla; navegación completa por teclado, con foco visible; atributo lang correcto en cada idioma; animaciones solo para quien no pidió menos movimiento. 27 pruebas automatizadas con Vitest y un proyecto en línea en /rubber-duck-dress-up, con despliegue independiente del portafolio."
+      },
       "portfolio-2026": {
         "context": "Un rediseño completo de mi portafolio para presentar mi trabajo de forma más clara, rápida y accesible.",
         "role": "Diseño y desarrollo de principio a fin: prototipo en Figma, componentes, textos y publicación.",
