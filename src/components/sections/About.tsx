@@ -1,11 +1,13 @@
-import { useTranslations } from 'next-intl'
-import { DressUpDuck } from '@/components/DressUpDuck'
+import { DressUpDuck } from '@tatielirb/rubber-duck-dressup'
+import '@tatielirb/rubber-duck-dressup/style.css'
+import { useLocale, useTranslations } from 'next-intl'
 import { Card } from '@/components/ui/card'
 import { SectionHeader } from '@/components/ui/section-header'
 import { Section } from './Section'
 
 export function About() {
   const t = useTranslations('about')
+  const locale = useLocale()
   const experience = [
     { value: t('frontYears'), label: t('frontLabel'), color: 'text-primary' },
     { value: t('backStatus'), label: t('backLabel'), color: 'text-highlight' },
@@ -36,7 +38,7 @@ export function About() {
           </ul>
         </div>
         <Card className="reveal min-w-0">
-          <DressUpDuck />
+          <DressUpDuck locale={locale} />
         </Card>
       </div>
     </Section>

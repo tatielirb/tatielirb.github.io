@@ -476,3 +476,8 @@
     transform: translateY(0) scale(1.05, 0.94);
   }
 }
+
+/* Fonte dos títulos do patinho vestível, que vem do pacote @tatielirb/rubber-duck-dressup. */
+.rdd {
+  --duck-heading-font: var(--font-space-grotesk), var(--font-inter), sans-serif;
+}
