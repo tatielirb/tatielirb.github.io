@@ -37,7 +37,8 @@ export function About() {
             ))}
           </ul>
         </div>
-        <Card className="reveal min-w-0">
+        {/* Sem `reveal` aqui: a animação usa transform, que desloca o menu "Salvar imagem" (position: fixed). */}
+        <Card className="min-w-0">
           <DressUpDuck locale={locale} />
         </Card>
       </div>
