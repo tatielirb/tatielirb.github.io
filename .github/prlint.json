@@ -2,25 +2,25 @@
   "title": [
     {
       "pattern": "^(feat|fix|test|docs|style|refactor|chore|ci)(\\([a-z0-9-]+\\))?: [a-z].+",
-      "message": "O título do PR deve seguir o padrão tipo(escopo): descrição, com tipo feat, fix, test, docs, style, refactor, chore ou ci. Exemplo: feat(about): add dress-up duck accessories"
+      "message": "The PR title must follow the type(scope): description pattern, with type feat, fix, test, docs, style, refactor, chore or ci. Example: feat(about): add dress-up duck accessories"
     }
   ],
   "body": [
     {
       "pattern": ".{1,}",
-      "message": "Sem descrição no PR"
+      "message": "The PR has no description"
     }
   ],
   "assignee.login": [
     {
       "pattern": ".+",
-      "message": "Necessário designar a alguém o PR"
+      "message": "The PR must be assigned to someone"
     }
   ],
   "labels.0.name": [
     {
       "pattern": "chore|ci|deploy|documentation|feature|fix|hotfix|refactor|tests",
-      "message": "Adicione corretamente uma label para o PR"
+      "message": "Add a valid label to the PR"
     }
   ]
 }
