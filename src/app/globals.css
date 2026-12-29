@@ -301,6 +301,38 @@
   pointer-events: none;
 }
 
+.duck-walk[data-season='winter'] .duck-drop {
+  fill: #8ecbff;
+}
+
+.duck-walk[data-season='autumn'] .duck-drop {
+  fill: #e8590c;
+}
+
+.duck-walk[data-season='autumn'] .duck-drop:nth-child(3n + 2) {
+  fill: #c92a2a;
+}
+
+.duck-walk[data-season='autumn'] .duck-drop:nth-child(3n) {
+  fill: #f08c00;
+}
+
+.duck-walk[data-season='spring'] .duck-drop {
+  fill: #ff8fb8;
+}
+
+.duck-walk[data-season='spring'] .duck-drop:nth-child(3n + 2) {
+  fill: #b197fc;
+}
+
+.duck-walk[data-season='spring'] .duck-drop:nth-child(3n) {
+  fill: #ff922b;
+}
+
+.duck-drop-core {
+  fill: #ffd43b;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
