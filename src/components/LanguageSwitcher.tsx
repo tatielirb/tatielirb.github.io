@@ -4,6 +4,7 @@ import { hasLocale, useLocale, useTranslations } from 'next-intl'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { htmlLang, routing } from '@/i18n/routing'
+import { track } from '@/lib/analytics'
 
 const names = { pt: 'Português', en: 'English', es: 'Español' }
 
@@ -20,6 +21,7 @@ export function LanguageSwitcher() {
       aria-label={t('language')}
       onValueChange={(next) => {
         if (hasLocale(routing.locales, next)) {
+          track('language_changed', { language: next })
           router.replace(pathname, { locale: next, scroll: false })
         }
       }}

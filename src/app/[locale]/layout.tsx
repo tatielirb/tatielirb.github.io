@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { Analytics } from '@/components/Analytics'
 import { BirthdayMode } from '@/components/BirthdayMode'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { htmlLang, routing } from '@/i18n/routing'
@@ -72,6 +73,7 @@ export default async function LocaleLayout({
         <ThemeProvider>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
