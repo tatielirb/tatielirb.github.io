@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { DuckIcon } from '@/components/DuckIcon'
 import { Button } from '@/components/ui/button'
+import { track } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 export function ThemeToggle() {
@@ -17,7 +18,11 @@ export function ThemeToggle() {
       size="icon"
       aria-label={t('toggleTheme')}
       title={t('toggleTheme')}
-      onClick={() => setTheme(resolvedTheme === 'light' ? 'dark' : 'light')}
+      onClick={() => {
+        const theme = resolvedTheme === 'light' ? 'dark' : 'light'
+        track('theme_changed', { theme })
+        setTheme(theme)
+      }}
     >
       <span className="grid" aria-hidden>
         <DuckIcon

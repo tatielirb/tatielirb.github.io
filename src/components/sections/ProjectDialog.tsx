@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { Project } from '@/content/projects'
+import { track } from '@/lib/analytics'
 
 const sections = ['context', 'role', 'challenge', 'solution', 'result'] as const
 
@@ -61,7 +62,12 @@ export function ProjectDialog({ project, onClose }: { project: Project | null; o
           {project.href && (
             <Button asChild className="mt-6">
               {/* Link comum, não o do next-intl: o endereço é outro projeto, sem prefixo de idioma. */}
-              <a href={project.href} target="_blank" rel="noopener noreferrer">
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('project_visited', { project: project.id })}
+              >
                 {t('modal.visit')} →
               </a>
             </Button>

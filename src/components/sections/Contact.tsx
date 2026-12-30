@@ -20,7 +20,13 @@ export function Contact() {
           {socialLinks.map((link, index) => (
             <li key={link.name}>
               <Button asChild variant={index === 0 ? 'primary' : 'outline'}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-umami-event="contact_clicked"
+                  data-umami-event-network={link.name}
+                >
                   {link.name}
                 </a>
               </Button>

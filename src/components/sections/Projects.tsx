@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
 import { filterProjects, filters } from '@/content/projects'
 import type { Project } from '@/content/projects'
+import { track } from '@/lib/analytics'
 import { ProjectCard } from './ProjectCard'
 import { ProjectDialog } from './ProjectDialog'
 import { Section } from './Section'
@@ -46,7 +47,14 @@ export function Projects() {
       <ul className="grid-cards build-grid">
         {projects.slice(0, shown).map((project, index) => (
           <li key={project.id}>
-            <ProjectCard project={project} position={index + 1} onOpen={() => setSelected(project)} />
+            <ProjectCard
+              project={project}
+              position={index + 1}
+              onOpen={() => {
+                track('project_opened', { project: project.id })
+                setSelected(project)
+              }}
+            />
           </li>
         ))}
       </ul>

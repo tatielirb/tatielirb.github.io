@@ -29,10 +29,14 @@ export function Hero() {
           <p className="text-muted-foreground mt-6 mb-8 max-w-[640px] text-[17px]">{t('text')}</p>
           <div className="mb-8 flex flex-wrap gap-4">
             <Button asChild>
-              <a href="#projects">{t('viewProjects')}</a>
+              <a href="#projects" data-umami-event="cta_clicked" data-umami-event-cta="projects">
+                {t('viewProjects')}
+              </a>
             </Button>
             <Button asChild variant="outline">
-              <a href="#contact">{t('talk')}</a>
+              <a href="#contact" data-umami-event="cta_clicked" data-umami-event-cta="contact">
+                {t('talk')}
+              </a>
             </Button>
           </div>
           <ul className="flex flex-wrap gap-2">
