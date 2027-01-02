@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { Duck } from '@/components/layout/Logo'
+import { useMotionPaused } from '@/lib/motion'
 
 const blue = { body: '#5b9cff', edge: '#2f6fd6', shine: '#dbeafe', mark: '#12306b' }
 const purple = { body: '#a78bfa', edge: '#7c5ce0', shine: '#ede9fe', mark: '#3b1d82' }
@@ -16,6 +17,7 @@ export function ContactDucks() {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const [step, setStep] = useState(0)
+  const paused = useMotionPaused()
 
   useEffect(() => {
     const node = ref.current
@@ -27,12 +29,12 @@ export function ContactDucks() {
   }, [])
 
   useEffect(() => {
-    if (!visible || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    if (!visible || paused || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
 
     const wait = step < chat.length ? lineTime : pause
     const timer = setTimeout(() => setStep((current) => (current + 1) % (chat.length + 1)), wait)
     return () => clearTimeout(timer)
-  }, [visible, step])
+  }, [visible, paused, step])
 
   const speaker = step < chat.length ? chat[step] : null
 

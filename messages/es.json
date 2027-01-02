@@ -10,6 +10,8 @@
     "activateLight": "Activar modo claro",
     "activateDark": "Activar modo oscuro",
     "opensInNewTab": "se abre en una pestaña nueva",
+    "pauseAnimations": "Pausar animaciones",
+    "resumeAnimations": "Reanudar animaciones",
     "quack": "¡Cuac cuac!",
     "newYear": "¡Feliz año nuevo!"
   },

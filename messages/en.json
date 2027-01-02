@@ -10,6 +10,8 @@
     "activateLight": "Switch to light mode",
     "activateDark": "Switch to dark mode",
     "opensInNewTab": "opens in a new tab",
+    "pauseAnimations": "Pause animations",
+    "resumeAnimations": "Resume animations",
     "quack": "Quack quack!",
     "newYear": "Happy New Year!"
   },

@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
+import { MotionToggle } from '@/components/MotionToggle'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -70,6 +71,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
             <ThemeToggle />
+            <MotionToggle />
           </div>
         </div>
       </div>
