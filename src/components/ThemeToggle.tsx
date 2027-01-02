@@ -2,22 +2,32 @@
 
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
+import { useSyncExternalStore } from 'react'
 import { DuckIcon } from '@/components/DuckIcon'
 import { Button } from '@/components/ui/button'
 import { track } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
+const noSubscription = () => () => {}
+
 export function ThemeToggle() {
   const t = useTranslations('common')
   const { resolvedTheme, setTheme } = useTheme()
+  const hydrated = useSyncExternalStore(
+    noSubscription,
+    () => true,
+    () => false,
+  )
+  const action = resolvedTheme === 'light' ? 'activateDark' : 'activateLight'
+  const label = t(hydrated ? action : 'toggleTheme')
   const icon = 'col-start-1 row-start-1 motion-safe:transition-all motion-safe:duration-500'
 
   return (
     <Button
       variant="control"
       size="icon"
-      aria-label={t('toggleTheme')}
-      title={t('toggleTheme')}
+      aria-label={label}
+      title={label}
       onClick={() => {
         const theme = resolvedTheme === 'light' ? 'dark' : 'light'
         track('theme_changed', { theme })

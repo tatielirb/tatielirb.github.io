@@ -36,9 +36,9 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         <Skills />
         <Services />
         <Contact />
+        <BackToTop />
       </main>
       <Footer />
-      <BackToTop />
       <WalkingDuck />
     </>
   )

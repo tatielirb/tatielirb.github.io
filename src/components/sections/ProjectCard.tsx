@@ -10,6 +10,7 @@ type Props = { project: Project; position: number; onOpen: (trigger: HTMLElement
 export function ProjectCard({ project, position, onOpen }: Props) {
   const t = useTranslations('projects')
   const hasDetails = t.has(`details.${project.id}.context` as Parameters<typeof t>[0])
+  const descriptionId = `project-${project.id}-description`
 
   return (
     <Card interactive={hasDetails} className="relative flex h-full flex-col p-5">
@@ -30,6 +31,7 @@ export function ProjectCard({ project, position, onOpen }: Props) {
       </div>
       <h3
         tabIndex={hasDetails ? undefined : 0}
+        aria-describedby={hasDetails ? undefined : descriptionId}
         className={cn(
           'text-[22px] break-words uppercase',
           !hasDetails &&
@@ -40,6 +42,7 @@ export function ProjectCard({ project, position, onOpen }: Props) {
           <button
             type="button"
             onClick={(event) => onOpen(event.currentTarget)}
+            aria-describedby={descriptionId}
             className="cursor-pointer text-left uppercase after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
           >
             {project.title}
@@ -48,7 +51,9 @@ export function ProjectCard({ project, position, onOpen }: Props) {
           project.title
         )}
       </h3>
-      <p className="text-muted-foreground mt-1.5">{t(`items.${project.id}`)}</p>
+      <p id={descriptionId} className="text-muted-foreground mt-1.5">
+        {t(`items.${project.id}`)}
+      </p>
       <ul className="build-chips mt-4 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <li key={tag}>

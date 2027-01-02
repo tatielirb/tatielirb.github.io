@@ -66,7 +66,7 @@ describe('analytics', () => {
   it('registra a troca de tema', () => {
     show(<ThemeToggle />)
 
-    fireEvent.click(screen.getByRole('button', { name: pt.common.toggleTheme }))
+    fireEvent.click(screen.getByRole('button', { name: pt.common.activateLight }))
 
     expect(umami.track).toHaveBeenCalledWith('theme_changed', { theme: 'light' })
   })
@@ -74,7 +74,7 @@ describe('analytics', () => {
   it('marca os links de contato com a rede', () => {
     show(<Contact />)
 
-    const link = screen.getByRole('link', { name: 'LinkedIn' })
+    const link = screen.getByRole('link', { name: /^LinkedIn/ })
 
     expect(link.getAttribute('data-umami-event')).toBe('contact_clicked')
     expect(link.getAttribute('data-umami-event-network')).toBe('LinkedIn')

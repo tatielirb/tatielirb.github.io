@@ -7,6 +7,9 @@
     "backToTop": "Volver arriba",
     "language": "Idioma",
     "toggleTheme": "Cambiar entre modo oscuro y claro",
+    "activateLight": "Activar modo claro",
+    "activateDark": "Activar modo oscuro",
+    "opensInNewTab": "se abre en una pestaña nueva",
     "quack": "¡Cuac cuac!",
     "newYear": "¡Feliz año nuevo!"
   },

@@ -8,6 +8,7 @@ import { Section } from './Section'
 
 export function Contact() {
   const t = useTranslations('contact')
+  const common = useTranslations('common')
 
   return (
     <Section id="contact">
@@ -27,7 +28,8 @@ export function Contact() {
                   data-umami-event="contact_clicked"
                   data-umami-event-network={link.name}
                 >
-                  {link.name}
+                  {link.name}{' '}
+                  <span className="sr-only">({common('opensInNewTab')})</span>
                 </a>
               </Button>
             </li>

@@ -13,6 +13,7 @@ type Props = { project: Project | null; onClose: () => void; onCloseAutoFocus: (
 
 export function ProjectDialog({ project, onClose, onCloseAutoFocus }: Props) {
   const t = useTranslations('projects')
+  const common = useTranslations('common')
 
   return (
     <Dialog open={project !== null} onOpenChange={(open) => !open && onClose()}>
@@ -70,7 +71,8 @@ export function ProjectDialog({ project, onClose, onCloseAutoFocus }: Props) {
                 rel="noopener noreferrer"
                 onClick={() => track('project_visited', { project: project.id })}
               >
-                {t('modal.visit')} →
+                {t('modal.visit')} →{' '}
+                <span className="sr-only">({common('opensInNewTab')})</span>
               </a>
             </Button>
           )}
