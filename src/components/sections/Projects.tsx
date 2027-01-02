@@ -1,7 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Duck } from '@/components/layout/Logo'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
@@ -22,11 +23,30 @@ export function Projects() {
   const projects = filterProjects(filter)
   const total = projects.length
   const shown = Math.min(count, total)
+  const hasMore = shown < total
+  const openedFrom = useRef<HTMLElement>(null)
+  const filterGroup = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+
+  const loadMore = () => {
+    flushSync(() => setCount(count + STEP))
+    const card = list.current?.children[count]
+    const title = card?.querySelector<HTMLElement>('h3 button') ?? card?.querySelector<HTMLElement>('h3')
+    title?.focus()
+  }
+
+  const showLess = () => {
+    setCount(STEP)
+    requestAnimationFrame(() => {
+      document.getElementById('projects')?.scrollIntoView()
+      filterGroup.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true })
+    })
+  }
 
   return (
     <Section id="projects" alt>
       <SectionHeader eyebrow={t('eyebrow')} title={t('title')} />
-      <div role="group" aria-label={t('filterLabel')} className="mb-8 flex flex-wrap gap-2">
+      <div ref={filterGroup} role="group" aria-label={t('filterLabel')} className="mb-8 flex flex-wrap gap-2">
         {filters.map((item) => (
           <Button
             key={item.id}
@@ -44,13 +64,14 @@ export function Projects() {
           </Button>
         ))}
       </div>
-      <ul className="grid-cards build-grid">
+      <ul ref={list} className="grid-cards build-grid">
         {projects.slice(0, shown).map((project, index) => (
           <li key={project.id}>
             <ProjectCard
               project={project}
               position={index + 1}
-              onOpen={() => {
+              onOpen={(trigger) => {
+              openedFrom.current = trigger
                 track('project_opened', { project: project.id })
                 setSelected(project)
               }}
@@ -74,26 +95,19 @@ export function Projects() {
         <p className="text-muted-foreground font-mono text-sm" aria-live="polite">
           {t('counter', { shown, total })}
         </p>
-        {shown < total ? (
-          <Button variant="outline" onClick={() => setCount(count + STEP)}>
-            {t('loadMore')}
-          </Button>
-        ) : (
-          <>
-            <p className="text-muted-foreground">{t('allShown')}</p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setCount(STEP)
-                requestAnimationFrame(() => document.getElementById('projects')?.scrollIntoView())
-              }}
-            >
-              {t('showLess')}
-            </Button>
-          </>
-        )}
+        {!hasMore && <p className="text-muted-foreground">{t('allShown')}</p>}
+        <Button variant="outline" onClick={hasMore ? loadMore : showLess}>
+          {t(hasMore ? 'loadMore' : 'showLess')}
+        </Button>
       </div>
-      <ProjectDialog project={selected} onClose={() => setSelected(null)} />
+      <ProjectDialog
+        project={selected}
+        onClose={() => setSelected(null)}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          openedFrom.current?.focus()
+        }}
+      />
     </Section>
   )
 }

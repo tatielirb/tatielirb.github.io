@@ -2,8 +2,9 @@
 
 import { Menu, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
+import { MotionToggle } from '@/components/MotionToggle'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -14,11 +15,18 @@ const links = ['about', 'projects', 'skills', 'services', 'contact'] as const
 export function Header() {
   const t = useTranslations('header')
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  const closeOnEscape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || !open) return
+    setOpen(false)
+    menuButton.current?.focus()
+  }
 
   return (
     <header
       className="bg-header sticky top-0 z-10 border-b backdrop-blur-md"
-      onKeyDown={(event) => event.key === 'Escape' && setOpen(false)}
+      onKeyDown={closeOnEscape}
     >
       <div className="container-page flex flex-wrap items-center justify-between gap-x-3 py-3">
         <a href="#top" aria-label={t('home')} className="flex min-h-11 items-center gap-2.5">
@@ -29,6 +37,7 @@ export function Header() {
         </a>
 
         <Button
+          ref={menuButton}
           variant="control"
           size="sm"
           className="lg:hidden"
@@ -62,6 +71,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
             <ThemeToggle />
+            <MotionToggle />
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { PartyHat, SantaHat } from '@/components/DuckHats'
 import { Duck } from '@/components/layout/Logo'
+import { useMotionPaused } from '@/lib/motion'
 import { currentSeason, type Season } from '@/lib/season'
 import { modeOf, type Mode } from '@/components/walking-duck/mode'
 import { Splash } from '@/components/walking-duck/Splash'
@@ -25,9 +26,10 @@ export function WalkingDuck() {
   const [walk, setWalk] = useState<Walk | null>(null)
   const [walks, setWalks] = useState(0)
   const finished = useRef(0)
+  const paused = useMotionPaused()
 
   useEffect(() => {
-    if (walk) return
+    if (walk || paused) return
 
     const [min, max] = walks ? nextWait : firstWait
     const timer = setTimeout(
@@ -49,9 +51,9 @@ export function WalkingDuck() {
     )
 
     return () => clearTimeout(timer)
-  }, [walk, walks])
+  }, [walk, walks, paused])
 
-  if (!walk) return null
+  if (!walk || paused) return null
 
   const onDone = () => {
     finished.current += 1

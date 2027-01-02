@@ -222,6 +222,14 @@
   }
 }
 
+[data-motion='paused'] .duck-bob,
+[data-motion='paused'] .duck-friend,
+[data-motion='paused'] .typed,
+[data-motion='paused'] .typed::after,
+[data-motion='paused'] .cursor-blink {
+  animation: none;
+}
+
 .duck-birthday-hat {
   display: none;
 }
@@ -469,6 +477,10 @@
 }
 
 @layer base {
+  :where(main, footer) :where(a, button, [tabindex]) {
+    scroll-margin-top: 4.5rem;
+  }
+
   * {
     border-color: var(--border);
   }

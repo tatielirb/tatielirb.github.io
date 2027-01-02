@@ -19,8 +19,8 @@ export function Hero() {
       />
       <div className="container-page relative flex flex-wrap items-center gap-14 pt-18 pb-24">
         <div className="hero-in min-w-0 flex-[1_1_440px]">
-          <Eyebrow>{t('eyebrow')}</Eyebrow>
-          <h1 className="text-[clamp(40px,6vw,64px)]">
+          <Eyebrow className="text-balance">{t('eyebrow')}</Eyebrow>
+          <h1 className="text-[clamp(32px,10.5vw,40px)] sm:text-[clamp(40px,6vw,64px)]">
             {t.rich('title', {
               blue: (chunks) => <span className="text-primary">{chunks}</span>,
               purple: (chunks) => <span className="text-highlight">{chunks}</span>,

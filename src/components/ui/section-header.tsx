@@ -1,7 +1,9 @@
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
-export function Eyebrow({ className, ...props }: ComponentProps<'p'>) {
+export function Eyebrow({ className, children, ...props }: ComponentProps<'p'>) {
+  const slashes = typeof children === 'string' && children.startsWith('// ')
+
   return (
     <p
       className={cn(
@@ -9,7 +11,16 @@ export function Eyebrow({ className, ...props }: ComponentProps<'p'>) {
         className,
       )}
       {...props}
-    />
+    >
+      {slashes ? (
+        <>
+          <span aria-hidden>{'// '}</span>
+          {children.slice(3)}
+        </>
+      ) : (
+        children
+      )}
+    </p>
   )
 }
 
