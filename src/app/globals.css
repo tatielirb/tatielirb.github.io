@@ -469,6 +469,10 @@
 }
 
 @layer base {
+  :where(main, footer) :where(a, button, [tabindex]) {
+    scroll-margin-top: 4.5rem;
+  }
+
   * {
     border-color: var(--border);
   }

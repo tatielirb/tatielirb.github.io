@@ -3,8 +3,9 @@ import { useTranslations } from 'next-intl'
 import { Card } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
 import type { Project } from '@/content/projects'
+import { cn } from '@/lib/utils'
 
-type Props = { project: Project; position: number; onOpen: () => void }
+type Props = { project: Project; position: number; onOpen: (trigger: HTMLElement) => void }
 
 export function ProjectCard({ project, position, onOpen }: Props) {
   const t = useTranslations('projects')
@@ -27,11 +28,18 @@ export function ProjectCard({ project, position, onOpen }: Props) {
           {project.company}
         </span>
       </div>
-      <h3 className="text-[22px] break-words uppercase">
+      <h3
+        tabIndex={hasDetails ? undefined : 0}
+        className={cn(
+          'text-[22px] break-words uppercase',
+          !hasDetails &&
+            'focus-visible:outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary',
+        )}
+      >
         {hasDetails ? (
           <button
             type="button"
-            onClick={onOpen}
+            onClick={(event) => onOpen(event.currentTarget)}
             className="cursor-pointer text-left uppercase after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
           >
             {project.title}

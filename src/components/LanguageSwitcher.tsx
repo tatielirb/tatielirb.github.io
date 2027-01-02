@@ -27,7 +27,7 @@ export function LanguageSwitcher() {
       }}
     >
       {routing.locales.map((item) => (
-        <ToggleGroupItem key={item} value={item} lang={htmlLang[item]} aria-label={names[item]}>
+        <ToggleGroupItem key={item} value={item} lang={htmlLang[item]} aria-label={`${item.toUpperCase()}: ${names[item]}`}>
           {item.toUpperCase()}
         </ToggleGroupItem>
       ))}

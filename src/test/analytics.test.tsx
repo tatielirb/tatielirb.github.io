@@ -58,7 +58,7 @@ describe('analytics', () => {
   it('registra a troca de idioma', () => {
     show(<LanguageSwitcher />)
 
-    fireEvent.click(screen.getByRole('radio', { name: 'English' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'EN: English' }))
 
     expect(umami.track).toHaveBeenCalledWith('language_changed', { language: 'en' })
   })

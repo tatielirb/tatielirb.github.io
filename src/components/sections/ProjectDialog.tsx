@@ -9,13 +9,15 @@ import { track } from '@/lib/analytics'
 
 const sections = ['context', 'role', 'challenge', 'solution', 'result'] as const
 
-export function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
+type Props = { project: Project | null; onClose: () => void; onCloseAutoFocus: (event: Event) => void }
+
+export function ProjectDialog({ project, onClose, onCloseAutoFocus }: Props) {
   const t = useTranslations('projects')
 
   return (
     <Dialog open={project !== null} onOpenChange={(open) => !open && onClose()}>
       {project && (
-        <DialogContent>
+        <DialogContent onCloseAutoFocus={onCloseAutoFocus}>
           <DialogClose asChild>
             <Button variant="control" size="icon" className="absolute top-3 right-3 z-10" aria-label={t('modal.close')}>
               <X aria-hidden className="size-4" />
